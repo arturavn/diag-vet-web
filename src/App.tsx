@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import WhatsAppButton from "@/components/ui/whatsapp-button";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +28,7 @@ const App = () => (
           <Route path="/resultados" element={<Resultados />} /> */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <WhatsAppButton phoneNumber="5511999999999" />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
