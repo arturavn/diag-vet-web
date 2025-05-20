@@ -1,3 +1,6 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -96,6 +99,28 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-poppins;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-montserrat font-semibold;
+  }
+}
+
+@layer components {
+  .hero-section {
+    @apply relative overflow-hidden min-h-[400px] sm:min-h-[500px] md:min-h-[600px] flex items-center;
+  }
+
+  .section-container {
+    @apply container mx-auto px-4 py-12 md:py-16;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-brand-blue mb-6;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
   }
 }
