@@ -106,14 +106,14 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center z-20 relative group">
             <img 
-              src="/lovable-uploads/97e69492-498c-4c79-b28d-474b5ca3d060.png" 
+              src="/lovable-uploads/4c39a9c0-d3a9-41d2-9117-87d81a0aa082.png" 
               alt="DIAGNOSTIC Logo" 
               className={`transition-all duration-500 ${isScrolled ? 'h-10' : 'h-14'} transform group-hover:scale-105`}
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <NavigationMenu className="relative">
               <NavigationMenuList className="flex gap-2">
                 {navItems.map((item) => (
@@ -162,7 +162,7 @@ const Navbar = () => {
             </NavigationMenu>
           </div>
           
-          <div className="hidden md:flex items-center space-x-3">
+          <div className="hidden lg:flex items-center space-x-3">
             <Button 
               className="bg-brand-red hover:bg-red-600 text-white rounded-full px-6 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               asChild
@@ -180,7 +180,7 @@ const Navbar = () => {
           {/* Mobile menu button */}
           <button 
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden z-20 p-2 rounded-full bg-gray-50 text-gray-700 hover:bg-gray-100 transition-colors"
+            className="lg:hidden z-20 p-2 rounded-full bg-gray-50 text-gray-700 hover:bg-gray-100 transition-colors"
             aria-expanded={isOpen}
             aria-label="Menu principal"
           >
@@ -200,9 +200,9 @@ const Navbar = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: "100%" }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="fixed inset-0 bg-white z-10 md:hidden"
+              className="fixed inset-0 bg-white z-10 lg:hidden pt-24"
             >
-              <div className="flex flex-col h-full pt-20 pb-6 px-4 overflow-y-auto">
+              <div className="flex flex-col h-full py-6 px-4 overflow-y-auto">
                 <div className="space-y-1">
                   {navItems.map((item) => (
                     <div key={item.label} className="py-1">
@@ -278,4 +278,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
