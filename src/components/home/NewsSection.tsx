@@ -2,6 +2,8 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight, Calendar } from "lucide-react";
 
 const NewsSection = () => {
   const newsItems = [
@@ -28,37 +30,91 @@ const NewsSection = () => {
     }
   ];
 
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+  
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+  };
+
   return (
-    <div>
-      <h2 className="section-title">Notícias e Comunicados</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <motion.div
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={container}
+      className="py-8"
+    >
+      <motion.div variants={item} className="text-center mb-12">
+        <span className="inline-block mb-3 px-4 py-1.5 bg-blue-100 text-brand-blue rounded-full text-sm font-medium">
+          Atualizações
+        </span>
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-montserrat">Notícias e Comunicados</h2>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          Fique por dentro das últimas atualizações e novidades da DIAGNOSTIC
+        </p>
+      </motion.div>
+
+      <motion.div 
+        className="grid grid-cols-1 md:grid-cols-3 gap-8"
+        variants={container}
+      >
         {newsItems.map((item, index) => (
-          <Card key={index} className="card-hover overflow-hidden">
-            <div 
-              className="h-48 w-full bg-cover bg-center"
-              style={{ backgroundImage: `url(${item.image})` }}
-            />
-            <CardHeader className="pb-2">
-              <CardDescription>{item.date}</CardDescription>
-              <CardTitle className="text-lg text-brand-blue">{item.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">{item.summary}</p>
-            </CardContent>
-            <CardFooter>
-              <Button variant="outline" size="sm" asChild>
-                <Link to={item.link}>Ler mais</Link>
-              </Button>
-            </CardFooter>
-          </Card>
+          <motion.div key={index} variants={item}>
+            <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-all duration-300 h-full hover:-translate-y-1 group">
+              <div 
+                className="h-48 w-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500"
+                style={{ backgroundImage: `url(${item.image})` }}
+              />
+              <CardHeader className="pb-2 relative">
+                <CardDescription className="flex items-center text-brand-blue">
+                  <Calendar size={14} className="mr-2" /> {item.date}
+                </CardDescription>
+                <CardTitle className="text-xl text-gray-900 group-hover:text-brand-blue transition-colors">
+                  {item.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">{item.summary}</p>
+              </CardContent>
+              <CardFooter>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white group"
+                  asChild
+                >
+                  <Link to={item.link} className="flex items-center">
+                    Ler mais 
+                    <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </Button>
+              </CardFooter>
+            </Card>
+          </motion.div>
         ))}
-      </div>
-      <div className="mt-8 text-center">
-        <Button asChild>
-          <Link to="/comunicados">Ver todos os comunicados</Link>
+      </motion.div>
+
+      <motion.div className="mt-12 text-center" variants={item}>
+        <Button 
+          asChild
+          className="bg-brand-blue hover:bg-blue-700 px-8 py-6 rounded-full shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+        >
+          <Link to="/comunicados" className="text-base flex items-center">
+            Ver todos os comunicados
+            <ArrowRight size={18} className="ml-2" />
+          </Link>
         </Button>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 

@@ -2,6 +2,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Download, FileText } from "lucide-react";
+import { motion } from "framer-motion";
 
 const DownloadSection = () => {
   const downloadFiles = {
@@ -58,35 +60,99 @@ const DownloadSection = () => {
     ]
   };
 
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.05
+      }
+    }
+  };
+  
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
   const renderDownloadCards = (files: Array<{ title: string; description: string; url: string }>) => {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <motion.div 
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        variants={container}
+        initial="hidden"
+        animate="show"
+      >
         {files.map((file, index) => (
-          <Card key={index} className="card-hover">
-            <CardContent className="pt-6">
-              <h4 className="font-medium text-lg mb-2">{file.title}</h4>
-              <p className="text-muted-foreground text-sm">{file.description}</p>
-            </CardContent>
-            <CardFooter>
-              <Button variant="outline" className="w-full" asChild>
-                <a href={file.url} download>Download PDF</a>
-              </Button>
-            </CardFooter>
-          </Card>
+          <motion.div key={index} variants={item}>
+            <Card className="bg-white border-none shadow-md hover:shadow-lg transition-all duration-300 h-full group">
+              <CardContent className="pt-6">
+                <div className="flex items-start mb-4">
+                  <div className="mr-4 p-2 rounded-full bg-blue-50 text-brand-blue">
+                    <FileText size={20} />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-lg mb-1 group-hover:text-brand-blue transition-colors">{file.title}</h4>
+                    <p className="text-muted-foreground text-sm">{file.description}</p>
+                  </div>
+                </div>
+              </CardContent>
+              <CardFooter>
+                <Button 
+                  variant="outline" 
+                  className="w-full group-hover:bg-brand-blue group-hover:text-white group-hover:border-brand-blue transition-all duration-300" 
+                  asChild
+                >
+                  <a href={file.url} download className="flex items-center justify-center">
+                    <Download className="mr-2 h-4 w-4" />
+                    <span>Download PDF</span>
+                  </a>
+                </Button>
+              </CardFooter>
+            </Card>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     );
   };
 
   return (
-    <div>
-      <h2 className="section-title">Formulários e Requisições</h2>
+    <motion.div
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      viewport={{ once: true }}
+    >
+      <div className="text-center mb-12">
+        <span className="inline-block mb-3 px-4 py-1.5 bg-blue-100 text-brand-blue rounded-full text-sm font-medium">
+          Documentação
+        </span>
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-montserrat">Formulários e Requisições</h2>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          Faça o download dos formulários necessários para solicitar exames e enviar amostras ao nosso laboratório.
+        </p>
+      </div>
       
       <Tabs defaultValue="termos" className="w-full">
-        <TabsList className="mb-6">
-          <TabsTrigger value="termos">Termos</TabsTrigger>
-          <TabsTrigger value="requisicoes">Requisições</TabsTrigger>
-          <TabsTrigger value="instrucoes">Instruções</TabsTrigger>
+        <TabsList className="mb-8 flex justify-center bg-transparent border border-gray-100 rounded-full p-1 shadow-sm mx-auto w-auto">
+          <TabsTrigger 
+            value="termos"
+            className="data-[state=active]:bg-brand-blue data-[state=active]:text-white rounded-full px-6 py-2.5"
+          >
+            Termos
+          </TabsTrigger>
+          <TabsTrigger 
+            value="requisicoes"
+            className="data-[state=active]:bg-brand-blue data-[state=active]:text-white rounded-full px-6 py-2.5"
+          >
+            Requisições
+          </TabsTrigger>
+          <TabsTrigger 
+            value="instrucoes"
+            className="data-[state=active]:bg-brand-blue data-[state=active]:text-white rounded-full px-6 py-2.5"
+          >
+            Instruções
+          </TabsTrigger>
         </TabsList>
         
         <TabsContent value="termos" className="mt-0">
@@ -101,7 +167,7 @@ const DownloadSection = () => {
           {renderDownloadCards(downloadFiles.instrucoes)}
         </TabsContent>
       </Tabs>
-    </div>
+    </motion.div>
   );
 };
 

@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 interface SlideProps {
   imageUrl: string;
@@ -37,57 +39,101 @@ const slides: SlideProps[] = [
 
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+      setIsAnimating(true);
+      setTimeout(() => {
+        setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+        setIsAnimating(false);
+      }, 500);
     }, 6000);
 
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <div className="hero-section">
+    <div className="relative min-h-[80vh] flex items-center overflow-hidden">
+      {/* Background Slides */}
       {slides.map((slide, index) => (
-        <div
+        <motion.div
           key={index}
-          className={`absolute inset-0 transition-opacity duration-1000 ${
-            currentSlide === index ? "opacity-100" : "opacity-0"
-          }`}
+          className="absolute inset-0 z-0"
+          initial={false}
+          animate={{ 
+            opacity: currentSlide === index ? 1 : 0,
+            scale: currentSlide === index ? 1 : 1.1
+          }}
+          transition={{ 
+            opacity: { duration: 0.8 },
+            scale: { duration: 8 }
+          }}
           style={{
-            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${slide.imageUrl})`,
+            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url(${slide.imageUrl})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
-        ></div>
+        />
       ))}
 
+      {/* Content */}
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-2xl text-white">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 animate-fade-in font-montserrat">
+          <motion.h1 
+            className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-montserrat"
+            key={slides[currentSlide].title}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             {slides[currentSlide].title}
-          </h1>
-          <p className="text-lg mb-6 animate-fade-in">
+          </motion.h1>
+          <motion.p 
+            className="text-lg md:text-xl mb-8 opacity-90"
+            key={`p-${slides[currentSlide].title}`}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
             {slides[currentSlide].description}
-          </p>
-          <Button asChild className="bg-brand-red hover:bg-red-700 animate-fade-in">
-            <Link to={slides[currentSlide].buttonLink}>
-              {slides[currentSlide].buttonText}
-            </Link>
-          </Button>
+          </motion.p>
+          <motion.div
+            key={`button-${slides[currentSlide].title}`}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+          >
+            <Button
+              asChild
+              className="bg-brand-red hover:bg-red-600 rounded-full text-white py-6 px-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 text-base"
+            >
+              <Link to={slides[currentSlide].buttonLink} className="flex items-center">
+                {slides[currentSlide].buttonText}
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+          </motion.div>
         </div>
       </div>
 
-      <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
+      {/* Pagination */}
+      <div className="absolute bottom-8 left-0 right-0 flex justify-center space-x-3">
         {slides.map((_, index) => (
           <button
             key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full ${
-              currentSlide === index ? "bg-white" : "bg-white/50"
+            onClick={() => {
+              setIsAnimating(true);
+              setTimeout(() => {
+                setCurrentSlide(index);
+                setIsAnimating(false);
+              }, 300);
+            }}
+            className={`w-12 h-1.5 rounded-full transition-all duration-300 ${
+              currentSlide === index ? "bg-white w-20" : "bg-white/50"
             }`}
             aria-label={`Slide ${index + 1}`}
-          ></button>
+          />
         ))}
       </div>
     </div>
