@@ -67,23 +67,23 @@ const NewsSection = () => {
         className="grid grid-cols-1 md:grid-cols-3 gap-8"
         variants={container}
       >
-        {newsItems.map((item, index) => (
+        {newsItems.map((newsItem, index) => (
           <motion.div key={index} variants={item}>
             <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-all duration-300 h-full hover:-translate-y-1 group">
               <div 
                 className="h-48 w-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500"
-                style={{ backgroundImage: `url(${item.image})` }}
+                style={{ backgroundImage: `url(${newsItem.image})` }}
               />
               <CardHeader className="pb-2 relative">
                 <CardDescription className="flex items-center text-brand-blue">
-                  <Calendar size={14} className="mr-2" /> {item.date}
+                  <Calendar size={14} className="mr-2" /> {newsItem.date}
                 </CardDescription>
                 <CardTitle className="text-xl text-gray-900 group-hover:text-brand-blue transition-colors">
-                  {item.title}
+                  {newsItem.title}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600">{item.summary}</p>
+                <p className="text-gray-600">{newsItem.summary}</p>
               </CardContent>
               <CardFooter>
                 <Button 
@@ -92,7 +92,7 @@ const NewsSection = () => {
                   className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white group"
                   asChild
                 >
-                  <Link to={item.link} className="flex items-center">
+                  <Link to={newsItem.link} className="flex items-center">
                     Ler mais 
                     <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
                   </Link>
