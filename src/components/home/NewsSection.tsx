@@ -40,7 +40,7 @@ const NewsSection = () => {
     }
   };
   
-  const item = {
+  const itemVariant = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
   };
@@ -53,7 +53,7 @@ const NewsSection = () => {
       variants={container}
       className="py-8"
     >
-      <motion.div variants={item} className="text-center mb-12">
+      <motion.div variants={itemVariant} className="text-center mb-12">
         <span className="inline-block mb-3 px-4 py-1.5 bg-blue-100 text-brand-blue rounded-full text-sm font-medium">
           Atualizações
         </span>
@@ -68,7 +68,7 @@ const NewsSection = () => {
         variants={container}
       >
         {newsItems.map((newsItem, index) => (
-          <motion.div key={index} variants={item}>
+          <motion.div key={index} variants={itemVariant}>
             <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-all duration-300 h-full hover:-translate-y-1 group">
               <div 
                 className="h-48 w-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500"
@@ -103,7 +103,7 @@ const NewsSection = () => {
         ))}
       </motion.div>
 
-      <motion.div className="mt-12 text-center" variants={item}>
+      <motion.div className="mt-12 text-center" variants={itemVariant}>
         <Button 
           asChild
           className="bg-brand-blue hover:bg-blue-700 px-8 py-6 rounded-full shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
@@ -119,3 +119,4 @@ const NewsSection = () => {
 };
 
 export default NewsSection;
+

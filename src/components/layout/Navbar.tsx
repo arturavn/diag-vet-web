@@ -89,31 +89,24 @@ const Navbar = () => {
       <div className="bg-gradient-to-r from-brand-blue to-blue-700 text-white py-2.5">
         <div className="container mx-auto flex justify-between items-center px-4">
           <div className="flex items-center space-x-4">
-            <span className="hidden md:inline-block text-sm font-medium">Central de Atendimento: (11) 1234-5678</span>
+            <span className="text-sm font-medium">Central de Atendimento: (11) 1234-5678</span>
           </div>
           <Link 
             to="/resultados" 
-            className="flex items-center px-4 py-1.5 bg-white/20 hover:bg-white/30 text-white rounded-full backdrop-blur-sm transition-all duration-300 font-medium text-sm group"
+            className="flex items-center px-6 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-full backdrop-blur-sm transition-all duration-300 font-medium text-sm"
           >
-            <span className="mr-2 relative overflow-hidden">
-              <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">Área de</span>
-              <span className="absolute top-0 left-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">Acessar</span>
-            </span>
-            <span className="relative overflow-hidden">
-              <span className="inline-block transition-transform duration-300 group-hover:-translate-y-full">Resultados</span>
-              <span className="absolute top-0 left-0 transition-transform duration-300 translate-y-full group-hover:translate-y-0">Agora</span>
-            </span>
+            <span>Área de Resultados</span>
           </Link>
         </div>
       </div>
       
       {/* Main navigation */}
-      <nav className={`container mx-auto transition-all duration-300 ${isScrolled ? 'py-2' : 'py-3'}`}>
-        <div className="flex items-center justify-between px-4">
+      <nav className={`bg-white w-full transition-all duration-300 ${isScrolled ? 'py-2' : 'py-3'} border-b border-gray-100`}>
+        <div className="container mx-auto flex items-center justify-between px-4">
           {/* Logo */}
           <Link to="/" className="flex items-center z-20 relative group">
             <img 
-              src="/lovable-uploads/f1e363d8-afaf-4a1b-b7aa-bb682e955c9c.png" 
+              src="/lovable-uploads/97e69492-498c-4c79-b28d-474b5ca3d060.png" 
               alt="DIAGNOSTIC Logo" 
               className={`transition-all duration-500 ${isScrolled ? 'h-10' : 'h-14'} transform group-hover:scale-105`}
             />
@@ -122,7 +115,7 @@ const Navbar = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:block">
             <NavigationMenu className="relative">
-              <NavigationMenuList className="flex gap-1">
+              <NavigationMenuList className="flex gap-2">
                 {navItems.map((item) => (
                   <NavigationMenuItem key={item.label}>
                     {item.children ? (
@@ -137,13 +130,13 @@ const Navbar = () => {
                           {item.label}
                         </NavigationMenuTrigger>
                         <NavigationMenuContent>
-                          <ul className="grid w-[200px] gap-1 p-2">
+                          <ul className="grid w-[220px] gap-1 p-3">
                             {item.children.map((child) => (
                               <li key={child.label}>
                                 <NavigationMenuLink asChild>
                                   <Link
                                     to={child.path}
-                                    className="block select-none space-y-1 rounded-md p-2.5 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                                    className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                                   >
                                     <div className="text-sm font-medium">{child.label}</div>
                                   </Link>
@@ -285,3 +278,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
