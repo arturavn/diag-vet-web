@@ -86,14 +86,14 @@ const Navbar = () => {
       }`}
     >
       {/* Top bar with access to results */}
-      <div className="bg-gray-600 text-white py-2.5">
+      <div className="bg-gray-200 text-gray-700 py-2.5">
         <div className="container mx-auto flex justify-between items-center px-4">
           <div className="flex items-center space-x-4">
             <span className="text-sm font-medium">Central de Atendimento: (11) 1234-5678</span>
           </div>
           <Link 
             to="/resultados" 
-            className="flex items-center px-6 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-full backdrop-blur-sm transition-all duration-300 font-medium text-sm"
+            className="flex items-center px-6 py-1.5 bg-gray-300 hover:bg-gray-400 text-gray-700 rounded-full transition-all duration-300 font-medium text-sm"
           >
             <span>Área de Resultados</span>
           </Link>
