@@ -86,7 +86,7 @@ const Navbar = () => {
       }`}
     >
       {/* Top bar with access to results */}
-      <div className="bg-gradient-to-r from-brand-blue to-blue-700 text-white py-2.5">
+      <div className="bg-gray-600 text-white py-2.5">
         <div className="container mx-auto flex justify-between items-center px-4">
           <div className="flex items-center space-x-4">
             <span className="text-sm font-medium">Central de Atendimento: (11) 1234-5678</span>
