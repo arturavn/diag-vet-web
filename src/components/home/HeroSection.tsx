@@ -15,7 +15,7 @@ interface SlideProps {
 
 const slides: SlideProps[] = [
   {
-    imageUrl: "https://images.unsplash.com/photo-1582562124811-c09040d0a901",
+    imageUrl: "/lovable-uploads/e0088137-39d0-4dc3-860e-30443379e6dd.png",
     title: "Diagnóstico de Excelência para seu Pet",
     description: "Contamos com tecnologia de ponta e equipe especializada para oferecer o melhor diagnóstico veterinário",
     buttonText: "Conheça nossos serviços",

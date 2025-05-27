@@ -181,7 +181,7 @@ const Index = () => {
                   asChild
                   size="lg"
                 >
-                  <Link to="/contato" className="text-base">Entre em Contato</Link>
+                  <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC." className="text-base">Entre em Contato</a>
                 </Button>
               </div>
             </motion.div>

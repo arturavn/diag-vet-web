@@ -167,7 +167,7 @@ const Navbar = () => {
               className="bg-brand-red hover:bg-red-600 text-white rounded-full px-6 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               asChild
             >
-              <Link to="/contato">Fale Conosco</Link>
+              <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC.">Fale Conosco</a>
             </Button>
             <button 
               className="p-2 text-gray-500 hover:text-brand-blue transition-colors rounded-full hover:bg-gray-100"
@@ -264,7 +264,7 @@ const Navbar = () => {
                       onClick={() => setIsOpen(false)}
                       asChild
                     >
-                      <Link to="/contato">Fale Conosco</Link>
+                      <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC.">Fale Conosco</a>
                     </Button>
                   </div>
                 </div>
