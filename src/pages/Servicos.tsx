@@ -77,6 +77,8 @@ const Servicos = () => {
                     </p>
                     <a 
                       href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre os serviços do DIAGNOSTIC."
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`inline-flex items-center ${servico.cor} text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition-opacity group-hover:shadow-lg`}
                     >
                       Saiba mais
@@ -103,6 +105,8 @@ const Servicos = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
                 href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre os serviços do DIAGNOSTIC."
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-brand-blue text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
               >
                 Fale Conosco via WhatsApp
