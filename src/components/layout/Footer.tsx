@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
@@ -9,7 +8,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <img 
-              src="/lovable-uploads/f1e363d8-afaf-4a1b-b7aa-bb682e955c9c.png" 
+              src="/lovable-uploads/2ed1f738-c447-4623-b17c-b7e9409b0f96.png" 
               alt="DIAGNOSTIC Logo" 
               className="h-14 bg-white px-3 py-2 rounded mb-4"
             />
@@ -66,8 +65,7 @@ const Footer = () => {
               <div className="flex items-start">
                 <Phone size={18} className="mr-2 mt-1" />
                 <div>
-                  <p>(XX) XXXX-XXXX</p>
-                  <p>(XX) XXXXX-XXXX</p>
+                  <p>(61) 99649-0628</p>
                 </div>
               </div>
               <div className="flex items-start">

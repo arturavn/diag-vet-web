@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -89,7 +88,7 @@ const Navbar = () => {
       <div className="bg-gray-200 text-gray-700 py-2.5">
         <div className="container mx-auto flex justify-between items-center px-4">
           <div className="flex items-center space-x-4">
-            <span className="text-sm font-medium">Central de Atendimento: (11) 1234-5678</span>
+            <span className="text-sm font-medium">Central de Atendimento: (61) 99649-0628</span>
           </div>
           <Link 
             to="/resultados" 
@@ -106,7 +105,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center z-20 relative group">
             <img 
-              src="/lovable-uploads/4c39a9c0-d3a9-41d2-9117-87d81a0aa082.png" 
+              src="/lovable-uploads/2ed1f738-c447-4623-b17c-b7e9409b0f96.png" 
               alt="DIAGNOSTIC Logo" 
               className={`transition-all duration-500 ${isScrolled ? 'h-10' : 'h-14'} transform group-hover:scale-105`}
             />
