@@ -5,25 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Plus, Edit, Trash2, Save, X } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { Plus, Edit, Trash2, Save, X, Loader2 } from "lucide-react";
+import { useComunicados } from "@/hooks/useComunicados";
 
-interface Comunicado {
-  id: string;
-  title: string;
-  date: string;
-  summary: string;
-  image: string;
-}
-
-interface ComunicadosAdminProps {
-  comunicados: Comunicado[];
-  onAdd: (comunicado: Omit<Comunicado, 'id'>) => void;
-  onEdit: (id: string, comunicado: Omit<Comunicado, 'id'>) => void;
-  onDelete: (id: string) => void;
-}
-
-const ComunicadosAdmin = ({ comunicados, onAdd, onEdit, onDelete }: ComunicadosAdminProps) => {
+const ComunicadosAdmin = () => {
+  const { comunicados, loading, addComunicado, updateComunicado, deleteComunicado } = useComunicados();
   const [isAdding, setIsAdding] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState({
@@ -32,7 +18,7 @@ const ComunicadosAdmin = ({ comunicados, onAdd, onEdit, onDelete }: ComunicadosA
     summary: '',
     image: ''
   });
-  const { toast } = useToast();
+  const [submitting, setSubmitting] = useState(false);
 
   const resetForm = () => {
     setFormData({ title: '', date: '', summary: '', image: '' });
@@ -40,52 +26,53 @@ const ComunicadosAdmin = ({ comunicados, onAdd, onEdit, onDelete }: ComunicadosA
     setEditingId(null);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!formData.title || !formData.date || !formData.summary) {
-      toast({
-        title: "Erro",
-        description: "Preencha todos os campos obrigatórios",
-        variant: "destructive"
-      });
       return;
     }
 
-    if (editingId) {
-      onEdit(editingId, formData);
-      toast({
-        title: "Sucesso",
-        description: "Comunicado atualizado com sucesso"
-      });
-    } else {
-      onAdd(formData);
-      toast({
-        title: "Sucesso",
-        description: "Comunicado adicionado com sucesso"
-      });
+    setSubmitting(true);
+    try {
+      if (editingId) {
+        await updateComunicado(editingId, formData);
+      } else {
+        await addComunicado(formData);
+      }
+      resetForm();
+    } catch (error) {
+      // Error handling is done in the hook
+    } finally {
+      setSubmitting(false);
     }
-    resetForm();
   };
 
-  const startEditing = (comunicado: Comunicado) => {
+  const startEditing = (comunicado: any) => {
     setFormData({
       title: comunicado.title,
       date: comunicado.date,
       summary: comunicado.summary,
-      image: comunicado.image
+      image: comunicado.image || ''
     });
     setEditingId(comunicado.id);
     setIsAdding(false);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (window.confirm('Tem certeza que deseja excluir este comunicado?')) {
-      onDelete(id);
-      toast({
-        title: "Sucesso",
-        description: "Comunicado excluído com sucesso"
-      });
+      await deleteComunicado(id);
     }
   };
+
+  if (loading) {
+    return (
+      <Card className="mt-8">
+        <CardContent className="flex items-center justify-center p-8">
+          <Loader2 className="h-8 w-8 animate-spin" />
+          <span className="ml-2">Carregando comunicados...</span>
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <Card className="mt-8">
@@ -145,8 +132,16 @@ const ComunicadosAdmin = ({ comunicados, onAdd, onEdit, onDelete }: ComunicadosA
                 />
               </div>
               <div className="flex gap-2">
-                <Button onClick={handleSubmit} className="flex items-center gap-2">
-                  <Save size={16} />
+                <Button 
+                  onClick={handleSubmit} 
+                  className="flex items-center gap-2"
+                  disabled={submitting}
+                >
+                  {submitting ? (
+                    <Loader2 size={16} className="animate-spin" />
+                  ) : (
+                    <Save size={16} />
+                  )}
                   {editingId ? 'Atualizar' : 'Salvar'}
                 </Button>
                 <Button variant="outline" onClick={resetForm} className="flex items-center gap-2">

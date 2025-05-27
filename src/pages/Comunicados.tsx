@@ -1,44 +1,14 @@
 
-import { useState } from "react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight, Calendar, Loader2 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-
-interface Comunicado {
-  id: string;
-  title: string;
-  date: string;
-  summary: string;
-  image: string;
-}
+import { useComunicados } from "@/hooks/useComunicados";
 
 const Comunicados = () => {
-  const [comunicados] = useState<Comunicado[]>([
-    {
-      id: "1",
-      title: "Novas técnicas de diagnóstico para parasitoses",
-      date: "20/05/2023",
-      summary: "A DIAGNOSTIC implementa novas técnicas para diagnóstico de parasitoses em pequenos animais, aumentando a precisão e reduzindo o tempo de liberação dos resultados.",
-      image: "https://images.unsplash.com/photo-1452960962994-acf4fd70b632"
-    },
-    {
-      id: "2",
-      title: "Ampliação da rede de logística para amostras",
-      date: "12/04/2023",
-      summary: "A partir de junho, nossa rede de coleta e transporte de amostras passa a atender mais 50 cidades em todo o Brasil, facilitando o acesso aos nossos serviços.",
-      image: "https://images.unsplash.com/photo-1439886183900-e79ec0057170"
-    },
-    {
-      id: "3",
-      title: "Acreditação internacional para exames moleculares",
-      date: "03/03/2023",
-      summary: "Nossa equipe de Biologia Molecular acaba de receber acreditação internacional, confirmando a excelência técnica e qualidade dos nossos exames.",
-      image: "https://images.unsplash.com/photo-1441057206919-63d19fac2369"
-    }
-  ]);
+  const { comunicados, loading } = useComunicados();
 
   const container = {
     hidden: { opacity: 0 },
@@ -77,45 +47,60 @@ const Comunicados = () => {
               </p>
             </motion.div>
 
-            <motion.div 
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-              variants={container}
-            >
-              {comunicados.map((comunicado) => (
-                <motion.div key={comunicado.id} variants={itemVariant}>
-                  <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-all duration-300 h-full hover:-translate-y-1 group">
-                    <div 
-                      className="h-48 w-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500"
-                      style={{ backgroundImage: `url(${comunicado.image})` }}
-                    />
-                    <CardHeader className="pb-2 relative">
-                      <CardDescription className="flex items-center text-brand-blue">
-                        <Calendar size={14} className="mr-2" /> {comunicado.date}
-                      </CardDescription>
-                      <CardTitle className="text-xl text-gray-900 group-hover:text-brand-blue transition-colors">
-                        {comunicado.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-gray-600">{comunicado.summary}</p>
-                    </CardContent>
-                    <CardFooter>
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white group"
-                        asChild
-                      >
-                        <a href={`https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre: ${comunicado.title}`} target="_blank" rel="noopener noreferrer" className="flex items-center">
-                          Ler mais 
-                          <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
-                        </a>
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                </motion.div>
-              ))}
-            </motion.div>
+            {loading ? (
+              <div className="flex items-center justify-center py-12">
+                <Loader2 className="h-8 w-8 animate-spin" />
+                <span className="ml-2">Carregando comunicados...</span>
+              </div>
+            ) : (
+              <motion.div 
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                variants={container}
+              >
+                {comunicados.map((comunicado) => (
+                  <motion.div key={comunicado.id} variants={itemVariant}>
+                    <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-all duration-300 h-full hover:-translate-y-1 group">
+                      {comunicado.image && (
+                        <div 
+                          className="h-48 w-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500"
+                          style={{ backgroundImage: `url(${comunicado.image})` }}
+                        />
+                      )}
+                      <CardHeader className="pb-2 relative">
+                        <CardDescription className="flex items-center text-brand-blue">
+                          <Calendar size={14} className="mr-2" /> {comunicado.date}
+                        </CardDescription>
+                        <CardTitle className="text-xl text-gray-900 group-hover:text-brand-blue transition-colors">
+                          {comunicado.title}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-gray-600">{comunicado.summary}</p>
+                      </CardContent>
+                      <CardFooter>
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white group"
+                          asChild
+                        >
+                          <a href={`https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre: ${comunicado.title}`} target="_blank" rel="noopener noreferrer" className="flex items-center">
+                            Ler mais 
+                            <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
+                          </a>
+                        </Button>
+                      </CardFooter>
+                    </Card>
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+
+            {!loading && comunicados.length === 0 && (
+              <div className="text-center py-12">
+                <p className="text-gray-500">Nenhum comunicado disponível no momento.</p>
+              </div>
+            )}
           </motion.div>
         </div>
       </main>

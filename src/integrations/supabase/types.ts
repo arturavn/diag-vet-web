@@ -9,7 +9,66 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      comunicados: {
+        Row: {
+          created_at: string
+          date: string
+          id: string
+          image: string | null
+          summary: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          date: string
+          id?: string
+          image?: string | null
+          summary: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          id?: string
+          image?: string | null
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      pdf_files: {
+        Row: {
+          category: Database["public"]["Enums"]["pdf_category"]
+          created_at: string
+          description: string | null
+          file_path: string
+          file_size: number | null
+          id: string
+          name: string
+        }
+        Insert: {
+          category: Database["public"]["Enums"]["pdf_category"]
+          created_at?: string
+          description?: string | null
+          file_path: string
+          file_size?: number | null
+          id?: string
+          name: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["pdf_category"]
+          created_at?: string
+          description?: string | null
+          file_path?: string
+          file_size?: number | null
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -18,7 +77,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      pdf_category: "termos" | "requisicoes" | "instrucoes"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -133,6 +192,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      pdf_category: ["termos", "requisicoes", "instrucoes"],
+    },
   },
 } as const
