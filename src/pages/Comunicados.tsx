@@ -74,56 +74,60 @@ const Comunicados = () => {
                 <Loader2 className="h-8 w-8 animate-spin" />
                 <span className="ml-2">Carregando comunicados...</span>
               </div>
-            ) : comunicados && comunicados.length > 0 ? (
-              <motion.div 
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-                variants={container}
-              >
-                {comunicados.map((comunicado) => (
-                  <motion.div key={comunicado.id} variants={itemVariant}>
-                    <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-all duration-300 h-full hover:-translate-y-1 group">
-                      {comunicado.image && (
-                        <div 
-                          className="h-48 w-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500"
-                          style={{ backgroundImage: `url(${comunicado.image})` }}
-                        />
-                      )}
-                      <CardHeader className="pb-2 relative">
-                        <CardDescription className="flex items-center text-brand-blue">
-                          <Calendar size={14} className="mr-2" /> {formatDate(comunicado.date)}
-                        </CardDescription>
-                        <CardTitle className="text-xl text-gray-900 group-hover:text-brand-blue transition-colors">
-                          {comunicado.title}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-gray-600">{comunicado.summary}</p>
-                      </CardContent>
-                      <CardFooter>
-                        <Button 
-                          variant="outline" 
-                          size="sm" 
-                          className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white group"
-                          asChild
-                        >
-                          <Link to={`/comunicado/${comunicado.id}`} className="flex items-center">
-                            Ler mais 
-                            <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
-                          </Link>
-                        </Button>
-                      </CardFooter>
-                    </Card>
-                  </motion.div>
-                ))}
-              </motion.div>
             ) : (
-              <motion.div variants={itemVariant} className="text-center py-12">
-                <div className="bg-gray-50 rounded-lg p-8 max-w-md mx-auto">
-                  <Calendar className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Nenhum comunicado encontrado</h3>
-                  <p className="text-gray-500">Não há comunicados disponíveis no momento.</p>
-                </div>
-              </motion.div>
+              <>
+                {comunicados.length > 0 ? (
+                  <motion.div 
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                    variants={container}
+                  >
+                    {comunicados.map((comunicado) => (
+                      <motion.div key={comunicado.id} variants={itemVariant}>
+                        <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-all duration-300 h-full hover:-translate-y-1 group">
+                          {comunicado.image && (
+                            <div 
+                              className="h-48 w-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500"
+                              style={{ backgroundImage: `url(${comunicado.image})` }}
+                            />
+                          )}
+                          <CardHeader className="pb-2 relative">
+                            <CardDescription className="flex items-center text-brand-blue">
+                              <Calendar size={14} className="mr-2" /> {formatDate(comunicado.date)}
+                            </CardDescription>
+                            <CardTitle className="text-xl text-gray-900 group-hover:text-brand-blue transition-colors">
+                              {comunicado.title}
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <p className="text-gray-600">{comunicado.summary}</p>
+                          </CardContent>
+                          <CardFooter>
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white group"
+                              asChild
+                            >
+                              <Link to={`/comunicado/${comunicado.id}`} className="flex items-center">
+                                Ler mais 
+                                <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
+                              </Link>
+                            </Button>
+                          </CardFooter>
+                        </Card>
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                ) : (
+                  <motion.div variants={itemVariant} className="text-center py-12">
+                    <div className="bg-gray-50 rounded-lg p-8 max-w-md mx-auto">
+                      <Calendar className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">Nenhum comunicado encontrado</h3>
+                      <p className="text-gray-500">Não há comunicados disponíveis no momento.</p>
+                    </div>
+                  </motion.div>
+                )}
+              </>
             )}
           </motion.div>
         </div>
