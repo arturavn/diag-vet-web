@@ -46,7 +46,7 @@ const ComunicadoDetalhes = () => {
             <h1 className="text-2xl font-bold text-gray-900 mb-4">Comunicado não encontrado</h1>
             <p className="text-gray-600 mb-8">O comunicado que você está procurando não existe ou foi removido.</p>
             <Button asChild>
-              <Link to="/comunicados">Voltar aos comunicados</Link>
+              <Link to="/">Voltar à página inicial</Link>
             </Button>
           </div>
         </main>
@@ -68,9 +68,9 @@ const ComunicadoDetalhes = () => {
           >
             {/* Botão voltar */}
             <Button variant="ghost" asChild className="mb-8">
-              <Link to="/comunicados" className="flex items-center">
+              <Link to="/" className="flex items-center">
                 <ArrowLeft size={18} className="mr-2" />
-                Voltar aos comunicados
+                Voltar à página inicial
               </Link>
             </Button>
 
@@ -120,12 +120,6 @@ const ComunicadoDetalhes = () => {
                   <MessageCircle size={18} className="mr-2" />
                   Falar no WhatsApp
                 </a>
-              </Button>
-              
-              <Button variant="outline" asChild>
-                <Link to="/comunicados">
-                  Ver outros comunicados
-                </Link>
               </Button>
             </div>
           </motion.div>

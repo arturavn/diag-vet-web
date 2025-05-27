@@ -99,18 +99,6 @@ const NewsSection = () => {
           <p className="text-gray-500">Nenhum comunicado disponível no momento.</p>
         </div>
       )}
-
-      <motion.div className="mt-12 text-center" variants={itemVariant}>
-        <Button 
-          asChild
-          className="bg-brand-blue hover:bg-blue-700 px-8 py-6 rounded-full shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5"
-        >
-          <Link to="/comunicados" className="text-base flex items-center">
-            Ver todos os comunicados
-            <ArrowRight size={18} className="ml-2" />
-          </Link>
-        </Button>
-      </motion.div>
     </motion.div>
   );
 };

@@ -10,7 +10,6 @@ import Admin from "./pages/Admin";
 import Empresa from "./pages/Empresa";
 import Exames from "./pages/Exames";
 import Servicos from "./pages/Servicos";
-import Comunicados from "./pages/Comunicados";
 import ComunicadoDetalhes from "./pages/ComunicadoDetalhes";
 import NotFound from "./pages/NotFound";
 import AdminComunicados from "./pages/AdminComunicados";
@@ -31,7 +30,6 @@ const App = () => (
             <Route path="/empresa" element={<Empresa />} />
             <Route path="/exames" element={<Exames />} />
             <Route path="/servicos" element={<Servicos />} />
-            <Route path="/comunicados" element={<Comunicados />} />
             <Route path="/comunicado/:id" element={<ComunicadoDetalhes />} />
             <Route path="/admincomunicados" element={<AdminComunicados />} />
             {/* Future routes will be added here */}

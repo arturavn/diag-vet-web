@@ -39,10 +39,6 @@ const Navbar = () => {
     { 
       label: "Serviços", 
       path: "/servicos"
-    },
-    { 
-      label: "Comunicados", 
-      path: "/comunicados" 
     }
   ];
 
