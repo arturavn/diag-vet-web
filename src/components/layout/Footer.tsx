@@ -69,7 +69,7 @@ const Footer = () => {
               </div>
               <div className="flex items-start">
                 <MapPin size={18} className="mr-2 mt-1" />
-                <p>Av. Principal, 1000 - Centro<br />Cidade - Estado, 00000-000</p>
+                <p>Parque de Exposições Agropecuárias Granja do Torto<br />Galpão B - CEP: 70.636-100 / Brasília - DF</p>
               </div>
             </div>
           </div>

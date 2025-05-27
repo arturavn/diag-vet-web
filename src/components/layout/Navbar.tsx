@@ -1,17 +1,9 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, Search } from "lucide-react";
+import { Menu, X, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,32 +30,15 @@ const Navbar = () => {
     },
     { 
       label: "Empresa", 
-      path: "/empresa",
-      children: [
-        { label: "Quem somos", path: "/empresa#quem-somos" },
-        { label: "Missão e valores", path: "/empresa#missao" },
-        { label: "Estrutura", path: "/empresa#estrutura" },
-        { label: "Equipe técnica", path: "/empresa#equipe" }
-      ]
+      path: "/empresa"
     },
     { 
       label: "Exames", 
-      path: "/exames",
-      children: [
-        { label: "Lista de exames", path: "/exames" },
-        { label: "Categorias", path: "/exames/categorias" },
-        { label: "Instruções", path: "/exames/instrucoes" }
-      ]
+      path: "/exames"
     },
     { 
       label: "Serviços", 
-      path: "/servicos",
-      children: [
-        { label: "Cadastro de clínicas", path: "/servicos#cadastro-clinicas" },
-        { label: "Cadastro de clientes", path: "/servicos#cadastro-clientes" },
-        { label: "Coleta de material", path: "/servicos#coleta" },
-        { label: "Assessoria científica", path: "/servicos#assessoria" }
-      ]
+      path: "/servicos"
     },
     { 
       label: "Comunicados", 
@@ -105,53 +80,18 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:block">
-            <NavigationMenu className="relative">
-              <NavigationMenuList className="flex gap-2">
-                {navItems.map((item) => (
-                  <NavigationMenuItem key={item.label}>
-                    {item.children ? (
-                      <>
-                        <NavigationMenuTrigger 
-                          className={`text-base font-medium ${
-                            location.pathname.startsWith(item.path) 
-                              ? 'text-brand-blue' 
-                              : 'text-gray-700'
-                          }`}
-                        >
-                          {item.label}
-                        </NavigationMenuTrigger>
-                        <NavigationMenuContent>
-                          <ul className="grid w-[220px] gap-1 p-3">
-                            {item.children.map((child) => (
-                              <li key={child.label}>
-                                <NavigationMenuLink asChild>
-                                  <Link
-                                    to={child.path}
-                                    className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                                  >
-                                    <div className="text-sm font-medium">{child.label}</div>
-                                  </Link>
-                                </NavigationMenuLink>
-                              </li>
-                            ))}
-                          </ul>
-                        </NavigationMenuContent>
-                      </>
-                    ) : (
-                      <Link
-                        to={item.path}
-                        className={`flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-base font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground ${
-                          location.pathname === item.path ? 'text-brand-blue' : 'text-gray-700'
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    )}
-                  </NavigationMenuItem>
-                ))}
-              </NavigationMenuList>
-            </NavigationMenu>
+          <div className="hidden lg:flex items-center space-x-8">
+            {navItems.map((item) => (
+              <Link
+                key={item.label}
+                to={item.path}
+                className={`text-base font-medium transition-colors hover:text-brand-blue ${
+                  location.pathname === item.path ? 'text-brand-blue' : 'text-gray-700'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
           
           <div className="hidden lg:flex items-center space-x-3">
@@ -197,45 +137,14 @@ const Navbar = () => {
               <div className="flex flex-col h-full py-6 px-4 overflow-y-auto">
                 <div className="space-y-1">
                   {navItems.map((item) => (
-                    <div key={item.label} className="py-1">
-                      {item.children ? (
-                        <div>
-                          <button
-                            onClick={() => {
-                              const element = document.getElementById(`mobile-menu-${item.label}`);
-                              if (element) {
-                                element.classList.toggle("hidden");
-                              }
-                            }}
-                            className="flex items-center justify-between w-full py-3 px-3 rounded-lg bg-gray-50 text-gray-800 font-medium my-1"
-                          >
-                            {item.label}
-                            <ChevronDown className="h-4 w-4 transition-transform duration-300" />
-                          </button>
-                          
-                          <div id={`mobile-menu-${item.label}`} className="hidden pl-4 space-y-1 mt-1 mb-3">
-                            {item.children.map((child) => (
-                              <Link
-                                key={child.label}
-                                to={child.path}
-                                className="block py-2.5 px-3 rounded-lg hover:bg-gray-50 text-gray-600"
-                                onClick={() => setIsOpen(false)}
-                              >
-                                {child.label}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      ) : (
-                        <Link
-                          to={item.path}
-                          className="block py-3 px-3 rounded-lg hover:bg-gray-50 text-gray-800 font-medium my-1"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          {item.label}
-                        </Link>
-                      )}
-                    </div>
+                    <Link
+                      key={item.label}
+                      to={item.path}
+                      className="block py-3 px-3 rounded-lg hover:bg-gray-50 text-gray-800 font-medium my-1"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
                   ))}
                 </div>
                 
