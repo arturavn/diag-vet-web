@@ -1,65 +1,65 @@
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Download, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 
-const DownloadSection = () => {
-  const downloadFiles = {
-    termos: [
-      {
-        title: "Termo de Requisição - Pessoa Física",
-        description: "Formulário para requisição de exames por pessoa física",
-        url: "#"
-      },
-      {
-        title: "Termo de Requisição - Pessoa Jurídica",
-        description: "Formulário para requisição de exames por clínicas e hospitais",
-        url: "#"
-      }
-    ],
-    requisicoes: [
-      {
-        title: "Requisição PET",
-        description: "Formulário específico para exames em animais de companhia",
-        url: "#"
-      },
-      {
-        title: "Requisição Produção",
-        description: "Formulário para animais de produção",
-        url: "#"
-      },
-      {
-        title: "Requisição Brucelose",
-        description: "Formulário específico para exame de brucelose",
-        url: "#"
-      },
-      {
-        title: "Requisição Reteste",
-        description: "Formulário para solicitação de reteste de exames",
-        url: "#"
-      }
-    ],
-    instrucoes: [
-      {
-        title: "Coleta de material",
-        description: "Instruções para coleta adequada de amostras",
-        url: "#"
-      },
-      {
-        title: "Acondicionamento",
-        description: "Orientações para acondicionamento e conservação de amostras",
-        url: "#"
-      },
-      {
-        title: "Envio de amostras",
-        description: "Instruções para envio de amostras por transportadora ou correios",
-        url: "#"
-      }
-    ]
-  };
+// Esta estrutura permitirá que você adicione URLs reais dos PDFs
+const downloadFiles = {
+  termos: [
+    {
+      title: "Termo de Requisição - Pessoa Física",
+      description: "Formulário para requisição de exames por pessoa física",
+      url: "/pdfs/termo-pessoa-fisica.pdf" // Substitua pela URL real do PDF
+    },
+    {
+      title: "Termo de Requisição - Pessoa Jurídica", 
+      description: "Formulário para requisição de exames por clínicas e hospitais",
+      url: "/pdfs/termo-pessoa-juridica.pdf" // Substitua pela URL real do PDF
+    }
+  ],
+  requisicoes: [
+    {
+      title: "Requisição PET",
+      description: "Formulário específico para exames em animais de companhia",
+      url: "/pdfs/requisicao-pet.pdf" // Substitua pela URL real do PDF
+    },
+    {
+      title: "Requisição Produção",
+      description: "Formulário para animais de produção",
+      url: "/pdfs/requisicao-producao.pdf" // Substitua pela URL real do PDF
+    },
+    {
+      title: "Requisição Brucelose",
+      description: "Formulário específico para exame de brucelose",
+      url: "/pdfs/requisicao-brucelose.pdf" // Substitua pela URL real do PDF
+    },
+    {
+      title: "Requisição Reteste",
+      description: "Formulário para solicitação de reteste de exames",
+      url: "/pdfs/requisicao-reteste.pdf" // Substitua pela URL real do PDF
+    }
+  ],
+  instrucoes: [
+    {
+      title: "Coleta de material",
+      description: "Instruções para coleta adequada de amostras",
+      url: "/pdfs/instrucoes-coleta.pdf" // Substitua pela URL real do PDF
+    },
+    {
+      title: "Acondicionamento",
+      description: "Orientações para acondicionamento e conservação de amostras",
+      url: "/pdfs/instrucoes-acondicionamento.pdf" // Substitua pela URL real do PDF
+    },
+    {
+      title: "Envio de amostras",
+      description: "Instruções para envio de amostras por transportadora ou correios",
+      url: "/pdfs/instrucoes-envio.pdf" // Substitua pela URL real do PDF
+    }
+  ]
+};
 
+const DownloadSection = () => {
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -73,6 +73,31 @@ const DownloadSection = () => {
   const item = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0 }
+  };
+
+  const handleDownload = (url: string, filename: string) => {
+    // Verifica se o arquivo existe antes de tentar fazer download
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.target = '_blank';
+    
+    // Verificar se o arquivo existe
+    fetch(url, { method: 'HEAD' })
+      .then(response => {
+        if (response.ok) {
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        } else {
+          alert('Arquivo não encontrado. Entre em contato conosco.');
+        }
+      })
+      .catch(() => {
+        alert('Arquivo temporariamente indisponível. Entre em contato conosco pelo WhatsApp.');
+        // Redirecionar para WhatsApp como fallback
+        window.open('https://wa.me/5561996490628?text=Olá! Gostaria de solicitar os formulários de requisição.', '_blank');
+      });
   };
 
   const renderDownloadCards = (files: Array<{ title: string; description: string; url: string }>) => {
@@ -101,12 +126,10 @@ const DownloadSection = () => {
                 <Button 
                   variant="outline" 
                   className="w-full group-hover:bg-brand-blue group-hover:text-white group-hover:border-brand-blue transition-all duration-300" 
-                  asChild
+                  onClick={() => handleDownload(file.url, file.title + '.pdf')}
                 >
-                  <a href={file.url} download className="flex items-center justify-center">
-                    <Download className="mr-2 h-4 w-4" />
-                    <span>Download PDF</span>
-                  </a>
+                  <Download className="mr-2 h-4 w-4" />
+                  <span>Download PDF</span>
                 </Button>
               </CardFooter>
             </Card>

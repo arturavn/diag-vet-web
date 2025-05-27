@@ -22,7 +22,7 @@ const slides: SlideProps[] = [
     buttonLink: "/servicos",
   },
   {
-    imageUrl: "https://images.unsplash.com/photo-1485833077593-4278bba3f11f",
+    imageUrl: "/lovable-uploads/07e76e69-3e43-485a-b686-316ef5055305.png",
     title: "Coleta e Logística Nacional",
     description: "Atendemos todo o Brasil com nossa rede de logística especializada em amostras veterinárias",
     buttonText: "Saiba como enviar",
