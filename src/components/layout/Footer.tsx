@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
@@ -8,7 +9,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <img 
-              src="/lovable-uploads/2ed1f738-c447-4623-b17c-b7e9409b0f96.png" 
+              src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" 
               alt="DIAGNOSTIC Logo" 
               className="h-14 bg-white px-3 py-2 rounded mb-4"
             />

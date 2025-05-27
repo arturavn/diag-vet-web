@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -92,7 +93,7 @@ const Navbar = () => {
           </div>
           <Link 
             to="/resultados" 
-            className="flex items-center px-6 py-1.5 bg-gray-300 hover:bg-gray-400 text-gray-700 rounded-full transition-all duration-300 font-medium text-sm"
+            className="flex items-center px-6 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-full transition-all duration-300 font-medium text-sm"
           >
             <span>Área de Resultados</span>
           </Link>
@@ -105,7 +106,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center z-20 relative group">
             <img 
-              src="/lovable-uploads/2ed1f738-c447-4623-b17c-b7e9409b0f96.png" 
+              src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" 
               alt="DIAGNOSTIC Logo" 
               className={`transition-all duration-500 ${isScrolled ? 'h-10' : 'h-14'} transform group-hover:scale-105`}
             />
@@ -250,7 +251,7 @@ const Navbar = () => {
                   <div className="flex justify-center">
                     <Link 
                       to="/resultados" 
-                      className="flex items-center justify-center w-full py-3 px-4 bg-brand-blue text-white rounded-lg shadow-md"
+                      className="flex items-center justify-center w-full py-3 px-4 bg-green-500 hover:bg-green-600 text-white rounded-lg shadow-md transition-all duration-300"
                       onClick={() => setIsOpen(false)}
                     >
                       Acessar Resultados
