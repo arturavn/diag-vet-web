@@ -25,6 +25,15 @@ const Comunicados = () => {
     show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
   };
 
+  const formatDate = (dateString: string) => {
+    try {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('pt-BR');
+    } catch {
+      return dateString;
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -68,7 +77,7 @@ const Comunicados = () => {
                       )}
                       <CardHeader className="pb-2 relative">
                         <CardDescription className="flex items-center text-brand-blue">
-                          <Calendar size={14} className="mr-2" /> {comunicado.date}
+                          <Calendar size={14} className="mr-2" /> {formatDate(comunicado.date)}
                         </CardDescription>
                         <CardTitle className="text-xl text-gray-900 group-hover:text-brand-blue transition-colors">
                           {comunicado.title}
