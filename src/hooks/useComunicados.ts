@@ -18,12 +18,18 @@ export const useComunicados = () => {
 
   const fetchComunicados = async () => {
     try {
+      console.log('Fetching comunicados...');
       const { data, error } = await supabase
         .from('comunicados')
-        .select('*')
+        .select('id, title, date, summary, image')
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
+      if (error) {
+        console.error('Supabase error:', error);
+        throw error;
+      }
+      
+      console.log('Fetched comunicados:', data);
       setComunicados(data || []);
     } catch (error) {
       console.error('Erro ao buscar comunicados:', error);
