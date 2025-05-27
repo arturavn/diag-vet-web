@@ -18,26 +18,35 @@ export const useComunicados = () => {
 
   const fetchComunicados = async () => {
     try {
-      console.log('Fetching comunicados...');
+      console.log('Iniciando busca de comunicados...');
+      setLoading(true);
+      
       const { data, error } = await supabase
         .from('comunicados')
         .select('id, title, date, summary, image')
         .order('created_at', { ascending: false });
 
       if (error) {
-        console.error('Supabase error:', error);
+        console.error('Erro do Supabase:', error);
         throw error;
       }
       
-      console.log('Fetched comunicados:', data);
-      setComunicados(data || []);
+      console.log('Comunicados encontrados:', data);
+      console.log('Quantidade de comunicados:', data?.length || 0);
+      
+      // Garantir que sempre temos um array, mesmo se data for null
+      const comunicadosData = data || [];
+      setComunicados(comunicadosData);
+      
     } catch (error) {
       console.error('Erro ao buscar comunicados:', error);
       toast({
         title: "Erro",
-        description: "Erro ao carregar comunicados",
+        description: "Erro ao carregar comunicados. Tente novamente.",
         variant: "destructive"
       });
+      // Em caso de erro, garantir que temos um array vazio
+      setComunicados([]);
     } finally {
       setLoading(false);
     }

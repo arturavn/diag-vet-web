@@ -11,6 +11,9 @@ import { useComunicados } from "@/hooks/useComunicados";
 const Comunicados = () => {
   const { comunicados, loading } = useComunicados();
 
+  console.log('Comunicados page - comunicados:', comunicados);
+  console.log('Comunicados page - loading:', loading);
+
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -28,10 +31,19 @@ const Comunicados = () => {
 
   const formatDate = (dateString: string) => {
     try {
+      // Se a data já está no formato brasileiro, retorna como está
+      if (dateString && dateString.includes('/')) {
+        return dateString;
+      }
+      // Tenta formatar como data ISO
       const date = new Date(dateString);
-      return date.toLocaleDateString('pt-BR');
-    } catch {
+      if (!isNaN(date.getTime())) {
+        return date.toLocaleDateString('pt-BR');
+      }
+      // Se não conseguir formatar, retorna a string original
       return dateString;
+    } catch {
+      return dateString || 'Data não disponível';
     }
   };
 
@@ -62,7 +74,7 @@ const Comunicados = () => {
                 <Loader2 className="h-8 w-8 animate-spin" />
                 <span className="ml-2">Carregando comunicados...</span>
               </div>
-            ) : (
+            ) : comunicados && comunicados.length > 0 ? (
               <motion.div 
                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
                 variants={container}
@@ -104,12 +116,14 @@ const Comunicados = () => {
                   </motion.div>
                 ))}
               </motion.div>
-            )}
-
-            {!loading && comunicados.length === 0 && (
-              <div className="text-center py-12">
-                <p className="text-gray-500">Nenhum comunicado disponível no momento.</p>
-              </div>
+            ) : (
+              <motion.div variants={itemVariant} className="text-center py-12">
+                <div className="bg-gray-50 rounded-lg p-8 max-w-md mx-auto">
+                  <Calendar className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">Nenhum comunicado encontrado</h3>
+                  <p className="text-gray-500">Não há comunicados disponíveis no momento.</p>
+                </div>
+              </motion.div>
             )}
           </motion.div>
         </div>
