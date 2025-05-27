@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -60,9 +59,10 @@ const Navbar = () => {
       label: "Serviços", 
       path: "/servicos",
       children: [
-        { label: "Logística", path: "/servicos#logistica" },
-        { label: "Atendimento a clínicas", path: "/servicos#clinicas" },
-        { label: "Consultoria técnica", path: "/servicos#consultoria" }
+        { label: "Cadastro de clínicas", path: "/servicos#cadastro-clinicas" },
+        { label: "Cadastro de clientes", path: "/servicos#cadastro-clientes" },
+        { label: "Coleta de material", path: "/servicos#coleta" },
+        { label: "Assessoria científica", path: "/servicos#assessoria" }
       ]
     },
     { 
@@ -72,10 +72,6 @@ const Navbar = () => {
     { 
       label: "Requisições", 
       path: "/requisicoes" 
-    },
-    { 
-      label: "Contato", 
-      path: "/contato" 
     }
   ];
 

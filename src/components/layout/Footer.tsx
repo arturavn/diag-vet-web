@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
@@ -50,9 +49,6 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/requisicoes" className="hover:underline">Requisições</Link>
-              </li>
-              <li>
-                <Link to="/contato" className="hover:underline">Contato</Link>
               </li>
               <li>
                 <Link to="/resultados" className="hover:underline font-bold">Resultados Online</Link>

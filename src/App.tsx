@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -7,6 +6,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import Index from "./pages/Index";
 import Admin from "./pages/Admin";
+import Empresa from "./pages/Empresa";
+import Exames from "./pages/Exames";
+import Servicos from "./pages/Servicos";
 import NotFound from "./pages/NotFound";
 import WhatsAppButton from "@/components/ui/whatsapp-button";
 
@@ -22,13 +24,12 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/admin" element={<Admin />} />
-            {/* Future routes will be added here */}
-            {/* <Route path="/empresa" element={<Empresa />} />
+            <Route path="/empresa" element={<Empresa />} />
             <Route path="/exames" element={<Exames />} />
             <Route path="/servicos" element={<Servicos />} />
-            <Route path="/comunicados" element={<Comunicados />} />
+            {/* Future routes will be added here */}
+            {/* <Route path="/comunicados" element={<Comunicados />} />
             <Route path="/requisicoes" element={<Requisicoes />} />
-            <Route path="/contato" element={<Contato />} />
             <Route path="/resultados" element={<Resultados />} /> */}
             <Route path="*" element={<NotFound />} />
           </Routes>
