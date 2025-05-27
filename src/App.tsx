@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -10,6 +11,7 @@ import Empresa from "./pages/Empresa";
 import Exames from "./pages/Exames";
 import Servicos from "./pages/Servicos";
 import Comunicados from "./pages/Comunicados";
+import ComunicadoDetalhes from "./pages/ComunicadoDetalhes";
 import NotFound from "./pages/NotFound";
 import AdminComunicados from "./pages/AdminComunicados";
 import WhatsAppButton from "@/components/ui/whatsapp-button";
@@ -30,6 +32,7 @@ const App = () => (
             <Route path="/exames" element={<Exames />} />
             <Route path="/servicos" element={<Servicos />} />
             <Route path="/comunicados" element={<Comunicados />} />
+            <Route path="/comunicado/:id" element={<ComunicadoDetalhes />} />
             <Route path="/admincomunicados" element={<AdminComunicados />} />
             {/* Future routes will be added here */}
             {/* <Route path="/requisicoes" element={<Requisicoes />} />

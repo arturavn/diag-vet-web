@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Loader2 } from "lucide-react";
+import { Link } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { useComunicados } from "@/hooks/useComunicados";
@@ -93,10 +94,10 @@ const Comunicados = () => {
                           className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white group"
                           asChild
                         >
-                          <a href={`https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre: ${comunicado.title}`} target="_blank" rel="noopener noreferrer" className="flex items-center">
+                          <Link to={`/comunicado/${comunicado.id}`} className="flex items-center">
                             Ler mais 
                             <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
-                          </a>
+                          </Link>
                         </Button>
                       </CardFooter>
                     </Card>

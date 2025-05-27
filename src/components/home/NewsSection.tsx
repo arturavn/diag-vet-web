@@ -82,10 +82,10 @@ const NewsSection = () => {
                     className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white group"
                     asChild
                   >
-                    <a href={`https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre: ${comunicado.title}`} target="_blank" rel="noopener noreferrer" className="flex items-center">
+                    <Link to={`/comunicado/${comunicado.id}`} className="flex items-center">
                       Ler mais 
                       <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
-                    </a>
+                    </Link>
                   </Button>
                 </CardFooter>
               </Card>
