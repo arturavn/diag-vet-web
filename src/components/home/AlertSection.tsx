@@ -13,7 +13,7 @@ const AlertSection = () => {
   const [alerts, setAlerts] = useState<AlertProps[]>([
     {
       title: "Aviso importante",
-      message: "A partir de 01/06, os exames de sorologia para FIV e FELV estarão temporariamente suspensos devido a manutenção dos equipamentos.",
+      message: "Credenciamento junto ao MAPA, para realização dos exames de AIE e MORMO, temporariamente suspensos. Reforçamos que estamos trabalhando para reestabelecer o mais breve possível. Agradecemos a compreensão.",
       variant: "urgent",
     },
     {
