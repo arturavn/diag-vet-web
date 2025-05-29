@@ -76,8 +76,20 @@ const Footer = () => {
         </div>
       </div>
       <div className="py-4 bg-[#1e4580] text-center text-sm">
-        <div className="container mx-auto">
+        <div className="container mx-auto flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-4">
           <p>&copy; {new Date().getFullYear()} DIAGNOSTIC - Centro de Diagnóstico Veterinário. Todos os direitos reservados.</p>
+          <span className="hidden sm:inline">•</span>
+          <p>
+            Desenvolvido por{" "}
+            <a 
+              href="https://www.vieiranunes.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="hover:underline hover:text-gray-300 transition-colors font-medium"
+            >
+              VieiraNunes
+            </a>
+          </p>
         </div>
       </div>
     </footer>
