@@ -1,6 +1,4 @@
-
 import React from "react";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { User, FileText, Laptop, Clock, ArrowRight } from "lucide-react";
@@ -114,10 +112,15 @@ const ResultsAccessSection = () => {
                       className="bg-white text-brand-blue hover:bg-gray-100 rounded-full px-8 py-6 shadow-md"
                       asChild
                     >
-                      <Link to="/resultados" className="flex items-center text-base">
+                      <a 
+                        href="https://diagnostic.meuresultado.com.br/login.asp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center text-base"
+                      >
                         <User className="mr-2 h-5 w-5" />
                         Área do Cliente
-                      </Link>
+                      </a>
                     </Button>
                     <Button 
                       size="lg" 
@@ -125,10 +128,15 @@ const ResultsAccessSection = () => {
                       className="text-white border-white/30 hover:bg-white/10 hover:text-white rounded-full px-8 py-6"
                       asChild
                     >
-                      <Link to="/resultados/ajuda" className="flex items-center text-base">
+                      <a 
+                        href="https://diagnostic.meuresultado.com.br/login.asp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center text-base"
+                      >
                         Saiba Mais
                         <ArrowRight className="ml-2 h-5 w-5" />
-                      </Link>
+                      </a>
                     </Button>
                   </div>
                 </div>

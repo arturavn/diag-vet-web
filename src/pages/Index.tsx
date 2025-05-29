@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import HeroSection from "@/components/home/HeroSection";
@@ -174,7 +173,14 @@ const Index = () => {
                   asChild
                   size="lg"
                 >
-                  <Link to="/resultados" className="text-base">Acessar Resultados</Link>
+                  <a 
+                    href="https://diagnostic.meuresultado.com.br/login.asp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-base"
+                  >
+                    Acessar Resultados
+                  </a>
                 </Button>
                 <Button 
                   className="bg-brand-red hover:bg-red-600 rounded-full px-8 py-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1" 
