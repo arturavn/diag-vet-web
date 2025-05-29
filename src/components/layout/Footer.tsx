@@ -1,18 +1,11 @@
-
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
-
 const Footer = () => {
-  return (
-    <footer className="bg-brand-blue text-white">
+  return <footer className="bg-brand-blue text-white">
       <div className="container mx-auto px-4 py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
-            <img 
-              src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" 
-              alt="DIAGNOSTIC Logo" 
-              className="h-14 bg-white px-3 py-2 rounded mb-4"
-            />
+            <img src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" alt="DIAGNOSTIC Logo" className="h-14 bg-white px-3 py-2 rounded mb-4" />
             <p className="text-sm mb-4">
               Centro de Diagnóstico Veterinário com mais de 25 anos de experiência em 
               análises laboratoriais e diagnóstico por imagem para animais.
@@ -65,7 +58,8 @@ const Footer = () => {
               </div>
               <div className="flex items-start">
                 <Mail size={18} className="mr-2 mt-1" />
-                <p>contato@diagnosticvet.com.br</p>
+                <p>sac@laboratoriodiagnostic.com.br
+              </p>
               </div>
               <div className="flex items-start">
                 <MapPin size={18} className="mr-2 mt-1" />
@@ -81,19 +75,12 @@ const Footer = () => {
           <span className="hidden sm:inline">•</span>
           <p>
             Desenvolvido por{" "}
-            <a 
-              href="https://www.vieiranunes.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="hover:underline hover:text-gray-300 transition-colors font-medium"
-            >
+            <a href="https://www.vieiranunes.com/" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-gray-300 transition-colors font-medium">
               VieiraNunes
             </a>
           </p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;
