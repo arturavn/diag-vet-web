@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -66,6 +65,27 @@ const Navbar = () => {
     setIsOpen(false);
   };
 
+  const handleFormulariosClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (location.pathname === '/') {
+      // Se estamos na página inicial, rolar para a seção de formulários
+      const formulariosSection = document.querySelector('#formularios');
+      if (formulariosSection) {
+        formulariosSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // Se estamos em outra página, navegar para a página inicial e depois rolar
+      navigate('/');
+      setTimeout(() => {
+        const formulariosSection = document.querySelector('#formularios');
+        if (formulariosSection) {
+          formulariosSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    }
+    setIsOpen(false);
+  };
+
   const navItems = [
     { 
       label: "Home", 
@@ -88,12 +108,8 @@ const Navbar = () => {
       path: "/exames"
     },
     { 
-      label: "Formulários", 
-      path: "/formularios"
-    },
-    { 
-      label: "Requisições", 
-      path: "/requisicoes"
+      label: "Formulários e Requisições", 
+      onClick: handleFormulariosClick
     }
   ];
 
