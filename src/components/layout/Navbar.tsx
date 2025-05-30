@@ -86,6 +86,14 @@ const Navbar = () => {
     { 
       label: "Exames", 
       path: "/exames"
+    },
+    { 
+      label: "Formulários", 
+      path: "/formularios"
+    },
+    { 
+      label: "Requisições", 
+      path: "/requisicoes"
     }
   ];
 
