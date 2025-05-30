@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 const Footer = () => {
@@ -65,6 +66,22 @@ const Footer = () => {
                 <MapPin size={18} className="mr-2 mt-1" />
                 <p>Parque de Exposições Agropecuárias Granja do Torto<br />Galpão B - CEP: 70.636-100 / Brasília - DF</p>
               </div>
+            </div>
+            
+            {/* INMETRO Badge */}
+            <div className="mt-6">
+              <a 
+                href="http://www.inmetro.gov.br/laboratorios/rble/detalhe_laboratorio.asp?nom_apelido=DIAGNOSTIC"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block hover:opacity-80 transition-opacity"
+              >
+                <img 
+                  src="/lovable-uploads/15172263-4843-4f6d-83e6-3af126fea4e3.png" 
+                  alt="INMETRO - Rede Brasileira de Laboratórios de Ensaio" 
+                  className="h-16 w-auto"
+                />
+              </a>
             </div>
           </div>
         </div>
