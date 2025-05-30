@@ -1,10 +1,12 @@
 
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
+
 const Footer = () => {
-  return <footer className="bg-brand-blue text-white">
+  return (
+    <footer className="bg-brand-blue text-white">
       <div className="container mx-auto px-4 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <img src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" alt="DIAGNOSTIC Logo" className="h-14 bg-white px-3 py-2 rounded mb-4" />
             <p className="text-sm mb-4">
@@ -43,7 +45,14 @@ const Footer = () => {
                 <Link to="/comunicados" className="hover:underline">Comunicados</Link>
               </li>
               <li>
-                <Link to="/resultados" className="hover:underline font-bold">Resultados Online</Link>
+                <a 
+                  href="https://diagnostic.meuresultado.com.br/login.asp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline font-bold"
+                >
+                  Resultados Online
+                </a>
               </li>
             </ul>
           </div>
@@ -59,29 +68,60 @@ const Footer = () => {
               </div>
               <div className="flex items-start">
                 <Mail size={18} className="mr-2 mt-1" />
-                <p>sac@laboratoriodiagnostic.com.br
-              </p>
+                <p>sac@laboratoriodiagnostic.com.br</p>
               </div>
               <div className="flex items-start">
                 <MapPin size={18} className="mr-2 mt-1" />
                 <p>Parque de Exposições Agropecuárias Granja do Torto<br />Galpão B - CEP: 70.636-100 / Brasília - DF</p>
               </div>
             </div>
-            
-            {/* INMETRO Badge */}
-            <div className="mt-6">
-              <a 
-                href="http://www.inmetro.gov.br/laboratorios/rble/detalhe_laboratorio.asp?nom_apelido=DIAGNOSTIC"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block hover:opacity-80 transition-opacity"
-              >
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold mb-4 font-montserrat">Certificações e Credenciamentos</h3>
+            <div className="space-y-4">
+              {/* INMETRO Badge */}
+              <div>
+                <a 
+                  href="http://www.inmetro.gov.br/laboratorios/rble/detalhe_laboratorio.asp?nom_apelido=DIAGNOSTIC"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block hover:opacity-80 transition-opacity"
+                >
+                  <img 
+                    src="/lovable-uploads/15172263-4843-4f6d-83e6-3af126fea4e3.png" 
+                    alt="INMETRO - Rede Brasileira de Laboratórios de Ensaio" 
+                    className="h-16 w-auto mb-2"
+                  />
+                </a>
+              </div>
+
+              {/* Rede Metrológica RS */}
+              <div>
                 <img 
-                  src="/lovable-uploads/15172263-4843-4f6d-83e6-3af126fea4e3.png" 
-                  alt="INMETRO - Rede Brasileira de Laboratórios de Ensaio" 
-                  className="h-16 w-auto"
+                  src="/lovable-uploads/0b719642-3419-4632-af0b-c75f29356a5f.png" 
+                  alt="Rede Metrológica RS" 
+                  className="h-12 w-auto mb-2"
                 />
-              </a>
+              </div>
+
+              {/* ControlLab */}
+              <div>
+                <img 
+                  src="/lovable-uploads/474cf77d-7056-4c0e-9c8f-2df009123f33.png" 
+                  alt="ControlLab - Lado a lado com você" 
+                  className="h-12 w-auto mb-2"
+                />
+              </div>
+
+              {/* MAPA */}
+              <div>
+                <img 
+                  src="/lovable-uploads/379c03aa-834d-485a-8ea6-b8dd65103a56.png" 
+                  alt="MAPA - Ministério da Agricultura e Pecuária" 
+                  className="h-12 w-auto"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -98,6 +138,8 @@ const Footer = () => {
           </p>
         </div>
       </div>
-    </footer>;
+    </footer>
+  );
 };
+
 export default Footer;

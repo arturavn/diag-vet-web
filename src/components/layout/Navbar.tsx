@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -53,14 +54,24 @@ const Navbar = () => {
           <div className="flex items-center space-x-4">
             <span className="text-sm font-medium">Central de Atendimento: (61) 99649-0628</span>
           </div>
-          <a 
-            href="https://diagnostic.meuresultado.com.br/login.asp"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center px-6 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-full transition-all duration-300 font-medium text-sm"
-          >
-            <span>Área de Resultados</span>
-          </a>
+          <div className="flex items-center space-x-3">
+            <a 
+              href="https://diagnostic.meuresultado.com.br/login.asp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center px-6 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-full transition-all duration-300 font-medium text-sm"
+            >
+              <span>Área de Resultados</span>
+            </a>
+            <a 
+              href="https://sgqsistemas.com.br/diagnostic/login.php?MSG=9"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center px-6 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-full transition-all duration-300 font-medium text-sm"
+            >
+              <span>Requisição AIE/MORMO</span>
+            </a>
+          </div>
         </div>
       </div>
       
@@ -155,6 +166,18 @@ const Navbar = () => {
                       onClick={() => setIsOpen(false)}
                     >
                       Acessar Resultados
+                    </a>
+                  </div>
+                  
+                  <div className="flex justify-center">
+                    <a 
+                      href="https://sgqsistemas.com.br/diagnostic/login.php?MSG=9"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center w-full py-3 px-4 bg-blue-500 hover:bg-blue-600 text-white rounded-lg shadow-md transition-all duration-300"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      Requisição AIE/MORMO
                     </a>
                   </div>
                   
