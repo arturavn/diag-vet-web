@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import HeroSection from "@/components/home/HeroSection";
@@ -31,7 +32,7 @@ const Index = () => {
         <ResultsAccessSection />
         
         {/* Services Highlight */}
-        <section className="py-24 bg-gray-50">
+        <section id="servicos" className="py-24 bg-gray-50">
           <div className="container mx-auto px-4">
             <motion.div 
               className="text-center mb-16"
@@ -74,7 +75,7 @@ const Index = () => {
         </section>
         
         {/* About Section */}
-        <section className="py-24">
+        <section id="sobre" className="py-24">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <motion.div 

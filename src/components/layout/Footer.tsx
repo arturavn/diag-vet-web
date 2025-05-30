@@ -6,7 +6,7 @@ const Footer = () => {
   return (
     <footer className="bg-brand-blue text-white">
       <div className="container mx-auto px-4 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
           <div>
             <img src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" alt="DIAGNOSTIC Logo" className="h-14 bg-white px-3 py-2 rounded mb-4" />
             <p className="text-sm mb-4">
@@ -119,6 +119,47 @@ const Footer = () => {
                 <img 
                   src="/lovable-uploads/379c03aa-834d-485a-8ea6-b8dd65103a56.png" 
                   alt="MAPA - Ministério da Agricultura e Pecuária" 
+                  className="h-12 w-auto"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-lg font-semibold mb-4 font-montserrat">Premiações</h3>
+            <div className="space-y-4">
+              {/* Latin American Quality Institute */}
+              <div>
+                <img 
+                  src="/lovable-uploads/adc5a850-be52-4977-96d2-e446d664845d.png" 
+                  alt="Latin American Quality Institute" 
+                  className="h-12 w-auto mb-2"
+                />
+              </div>
+
+              {/* Prêmio Qualidade Brasil 2015 */}
+              <div>
+                <img 
+                  src="/lovable-uploads/b24d1c14-07dd-4abf-8250-3ea0f9bfa91f.png" 
+                  alt="Prêmio Qualidade Brasil 2015" 
+                  className="h-16 w-auto mb-2"
+                />
+              </div>
+
+              {/* Latin American Quality Awards 2016 */}
+              <div>
+                <img 
+                  src="/lovable-uploads/d70daa97-f1e2-4d25-84c0-39aa7e110c85.png" 
+                  alt="Latin American Quality Awards 2016" 
+                  className="h-16 w-auto mb-2"
+                />
+              </div>
+
+              {/* Águia Americana Selo de Qualidade */}
+              <div>
+                <img 
+                  src="/lovable-uploads/9c5920fd-4f42-42d8-bc80-d3772e37cc35.png" 
+                  alt="Águia Americana Selo de Qualidade" 
                   className="h-12 w-auto"
                 />
               </div>

@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Search } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,6 +9,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,10 +24,60 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const handleServicesClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (location.pathname === '/') {
+      // Se estamos na página inicial, rolar para a seção de serviços
+      const servicesSection = document.querySelector('#servicos');
+      if (servicesSection) {
+        servicesSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // Se estamos em outra página, navegar para a página inicial e depois rolar
+      navigate('/');
+      setTimeout(() => {
+        const servicesSection = document.querySelector('#servicos');
+        if (servicesSection) {
+          servicesSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    }
+    setIsOpen(false);
+  };
+
+  const handleSobreClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (location.pathname === '/') {
+      // Se estamos na página inicial, rolar para a seção sobre
+      const aboutSection = document.querySelector('#sobre');
+      if (aboutSection) {
+        aboutSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // Se estamos em outra página, navegar para a página inicial e depois rolar
+      navigate('/');
+      setTimeout(() => {
+        const aboutSection = document.querySelector('#sobre');
+        if (aboutSection) {
+          aboutSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    }
+    setIsOpen(false);
+  };
+
   const navItems = [
     { 
       label: "Home", 
       path: "/" 
+    },
+    { 
+      label: "Sobre", 
+      onClick: handleSobreClick
+    },
+    { 
+      label: "Serviços", 
+      onClick: handleServicesClick
     },
     { 
       label: "Empresa", 
@@ -35,10 +86,6 @@ const Navbar = () => {
     { 
       label: "Exames", 
       path: "/exames"
-    },
-    { 
-      label: "Serviços", 
-      path: "/servicos"
     }
   ];
 
@@ -90,15 +137,25 @@ const Navbar = () => {
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-8">
             {navItems.map((item) => (
-              <Link
-                key={item.label}
-                to={item.path}
-                className={`text-base font-medium transition-colors hover:text-brand-blue ${
-                  location.pathname === item.path ? 'text-brand-blue' : 'text-gray-700'
-                }`}
-              >
-                {item.label}
-              </Link>
+              item.path ? (
+                <Link
+                  key={item.label}
+                  to={item.path}
+                  className={`text-base font-medium transition-colors hover:text-brand-blue ${
+                    location.pathname === item.path ? 'text-brand-blue' : 'text-gray-700'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <button
+                  key={item.label}
+                  onClick={item.onClick}
+                  className="text-base font-medium transition-colors hover:text-brand-blue text-gray-700"
+                >
+                  {item.label}
+                </button>
+              )
             ))}
           </div>
           
@@ -145,14 +202,24 @@ const Navbar = () => {
               <div className="flex flex-col h-full py-6 px-4 overflow-y-auto">
                 <div className="space-y-1">
                   {navItems.map((item) => (
-                    <Link
-                      key={item.label}
-                      to={item.path}
-                      className="block py-3 px-3 rounded-lg hover:bg-gray-50 text-gray-800 font-medium my-1"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
+                    item.path ? (
+                      <Link
+                        key={item.label}
+                        to={item.path}
+                        className="block py-3 px-3 rounded-lg hover:bg-gray-50 text-gray-800 font-medium my-1"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <button
+                        key={item.label}
+                        onClick={item.onClick}
+                        className="block w-full text-left py-3 px-3 rounded-lg hover:bg-gray-50 text-gray-800 font-medium my-1"
+                      >
+                        {item.label}
+                      </button>
+                    )
                   ))}
                 </div>
                 
