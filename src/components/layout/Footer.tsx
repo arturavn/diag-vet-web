@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
@@ -57,27 +56,27 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
+          <div className="pr-4">
             <h3 className="text-lg font-semibold mb-4 font-montserrat">Contato</h3>
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div className="flex items-start">
-                <Phone size={18} className="mr-2 mt-1" />
+                <Phone size={18} className="mr-3 mt-1 flex-shrink-0" />
                 <div>
-                  <p>(61) 99649-0628</p>
+                  <p className="break-words">(61) 99649-0628</p>
                 </div>
               </div>
               <div className="flex items-start">
-                <Mail size={18} className="mr-2 mt-1" />
-                <p>sac@laboratoriodiagnostic.com.br</p>
+                <Mail size={18} className="mr-3 mt-1 flex-shrink-0" />
+                <p className="break-words">sac@laboratoriodiagnostic.com.br</p>
               </div>
               <div className="flex items-start">
-                <MapPin size={18} className="mr-2 mt-1" />
-                <p>Parque de Exposições Agropecuárias Granja do Torto<br />Galpão B - CEP: 70.636-100 / Brasília - DF</p>
+                <MapPin size={18} className="mr-3 mt-1 flex-shrink-0" />
+                <p className="break-words">Parque de Exposições Agropecuárias Granja do Torto<br />Galpão B - CEP: 70.636-100 / Brasília - DF</p>
               </div>
             </div>
           </div>
 
-          <div>
+          <div className="pl-2">
             <h3 className="text-lg font-semibold mb-4 font-montserrat">Certificações e Credenciamentos</h3>
             <div className="space-y-4">
               {/* INMETRO Badge */}
@@ -91,7 +90,7 @@ const Footer = () => {
                   <img 
                     src="/lovable-uploads/15172263-4843-4f6d-83e6-3af126fea4e3.png" 
                     alt="INMETRO - Rede Brasileira de Laboratórios de Ensaio" 
-                    className="h-16 w-auto mb-2"
+                    className="h-14 w-auto mb-3"
                   />
                 </a>
               </div>
@@ -101,7 +100,7 @@ const Footer = () => {
                 <img 
                   src="/lovable-uploads/0b719642-3419-4632-af0b-c75f29356a5f.png" 
                   alt="Rede Metrológica RS" 
-                  className="h-12 w-auto mb-2"
+                  className="h-10 w-auto mb-3"
                 />
               </div>
 
@@ -110,7 +109,7 @@ const Footer = () => {
                 <img 
                   src="/lovable-uploads/474cf77d-7056-4c0e-9c8f-2df009123f33.png" 
                   alt="ControlLab - Lado a lado com você" 
-                  className="h-12 w-auto mb-2"
+                  className="h-10 w-auto mb-3"
                 />
               </div>
 
@@ -119,7 +118,7 @@ const Footer = () => {
                 <img 
                   src="/lovable-uploads/379c03aa-834d-485a-8ea6-b8dd65103a56.png" 
                   alt="MAPA - Ministério da Agricultura e Pecuária" 
-                  className="h-12 w-auto"
+                  className="h-10 w-auto"
                 />
               </div>
             </div>
@@ -133,7 +132,7 @@ const Footer = () => {
                 <img 
                   src="/lovable-uploads/adc5a850-be52-4977-96d2-e446d664845d.png" 
                   alt="Latin American Quality Institute" 
-                  className="h-12 w-auto mb-2"
+                  className="h-10 w-auto mb-3"
                 />
               </div>
 
@@ -142,7 +141,7 @@ const Footer = () => {
                 <img 
                   src="/lovable-uploads/b24d1c14-07dd-4abf-8250-3ea0f9bfa91f.png" 
                   alt="Prêmio Qualidade Brasil 2015" 
-                  className="h-16 w-auto mb-2"
+                  className="h-14 w-auto mb-3"
                 />
               </div>
 
@@ -151,7 +150,7 @@ const Footer = () => {
                 <img 
                   src="/lovable-uploads/d70daa97-f1e2-4d25-84c0-39aa7e110c85.png" 
                   alt="Latin American Quality Awards 2016" 
-                  className="h-16 w-auto mb-2"
+                  className="h-14 w-auto mb-3"
                 />
               </div>
 
@@ -160,7 +159,7 @@ const Footer = () => {
                 <img 
                   src="/lovable-uploads/9c5920fd-4f42-42d8-bc80-d3772e37cc35.png" 
                   alt="Águia Americana Selo de Qualidade" 
-                  className="h-12 w-auto"
+                  className="h-10 w-auto"
                 />
               </div>
             </div>
