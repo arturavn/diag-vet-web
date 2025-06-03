@@ -73,15 +73,6 @@ const Footer = () => {
                 />
               </div>
 
-              {/* ControlLab */}
-              <div>
-                <img 
-                  src="/lovable-uploads/474cf77d-7056-4c0e-9c8f-2df009123f33.png" 
-                  alt="ControlLab - Lado a lado com você" 
-                  className="h-10 w-auto mb-3"
-                />
-              </div>
-
               {/* MAPA */}
               <div>
                 <img 
