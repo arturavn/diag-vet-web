@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -185,7 +186,7 @@ const Navbar = () => {
           
           <div className="hidden lg:flex items-center space-x-3">
             <Button 
-              className="bg-gray-700 hover:bg-gray-800 text-white rounded-full px-6 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+              className="bg-gray-400 hover:bg-gray-500 text-white rounded-full px-6 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
               asChild
             >
               <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC.">Fale Conosco</a>
@@ -274,7 +275,7 @@ const Navbar = () => {
                   
                   <div className="flex justify-center">
                     <Button 
-                      className="w-full bg-gray-700 hover:bg-gray-800 rounded-lg shadow-md" 
+                      className="w-full bg-gray-400 hover:bg-gray-500 rounded-lg shadow-md" 
                       onClick={() => setIsOpen(false)}
                       asChild
                     >
