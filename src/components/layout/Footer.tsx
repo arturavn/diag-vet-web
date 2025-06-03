@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer className="bg-brand-blue text-white">
       <div className="container mx-auto px-4 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <img src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" alt="DIAGNOSTIC Logo" className="h-14 bg-white px-3 py-2 rounded mb-4" />
             <p className="text-sm mb-4">
@@ -23,37 +23,6 @@ const Footer = () => {
                 <Youtube size={20} />
               </a>
             </div>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-semibold mb-4 font-montserrat">Links Rápidos</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/" className="hover:underline">Home</Link>
-              </li>
-              <li>
-                <Link to="/empresa" className="hover:underline">Empresa</Link>
-              </li>
-              <li>
-                <Link to="/exames" className="hover:underline">Exames</Link>
-              </li>
-              <li>
-                <Link to="/servicos" className="hover:underline">Serviços</Link>
-              </li>
-              <li>
-                <Link to="/comunicados" className="hover:underline">Comunicados</Link>
-              </li>
-              <li>
-                <a 
-                  href="https://diagnostic.meuresultado.com.br/login.asp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:underline font-bold"
-                >
-                  Resultados Online
-                </a>
-              </li>
-            </ul>
           </div>
 
           <div className="pr-4">
