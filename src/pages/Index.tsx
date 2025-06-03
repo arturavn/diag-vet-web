@@ -183,7 +183,7 @@ const Index = () => {
                   </a>
                 </Button>
                 <Button 
-                  className="bg-gray-500 hover:bg-gray-600 rounded-full px-8 py-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1" 
+                  className="bg-gray-700 hover:bg-gray-800 rounded-full px-8 py-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1" 
                   asChild
                   size="lg"
                 >
