@@ -1,6 +1,5 @@
-
 import { motion } from "framer-motion";
-import { Microscope, FlaskConical, TestTube, Heart, X, Clock, Vial, FileText } from "lucide-react";
+import { Microscope, FlaskConical, TestTube, Heart, X, Clock, FileText } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -235,7 +234,7 @@ const Exames = () => {
                   <span className="ml-1">{item.codigo}</span>
                 </div>
                 <div className="flex items-center">
-                  <Vial className="w-4 h-4 text-brand-blue mr-2" />
+                  <TestTube className="w-4 h-4 text-brand-blue mr-2" />
                   <span className="font-medium">Amostra:</span>
                   <span className="ml-1">{item.amostra}</span>
                 </div>
@@ -260,7 +259,7 @@ const Exames = () => {
               <span className="ml-1">{examData.codigo}</span>
             </div>
             <div className="flex items-center">
-              <Vial className="w-4 h-4 text-brand-blue mr-2" />
+              <TestTube className="w-4 h-4 text-brand-blue mr-2" />
               <span className="font-medium">Amostra:</span>
               <span className="ml-1">{examData.amostra}</span>
             </div>
