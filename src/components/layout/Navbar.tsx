@@ -128,7 +128,7 @@ const Navbar = () => {
           </div>
           <div className="flex items-center space-x-3">
             <a 
-              href="https://portal2.softeasy.com.br/diagnostic"
+              href="https://portal2.softeasy.com.br:444/?token=134"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center px-6 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-full transition-all duration-300 font-medium text-sm"
@@ -251,7 +251,7 @@ const Navbar = () => {
                 <div className="mt-auto space-y-4">
                   <div className="flex justify-center">
                     <a 
-                      href="https://portal2.softeasy.com.br/diagnostic"
+                      href="https://portal2.softeasy.com.br:444/?token=134"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center justify-center w-full py-3 px-4 bg-green-500 hover:bg-green-600 text-white rounded-lg shadow-md transition-all duration-300"
