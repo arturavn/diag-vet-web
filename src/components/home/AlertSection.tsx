@@ -12,11 +12,6 @@ interface AlertProps {
 const AlertSection = () => {
   const [alerts, setAlerts] = useState<AlertProps[]>([
     {
-      title: "Aviso importante",
-      message: "Credenciamento junto ao MAPA, para realização dos exames de AIE e MORMO, temporariamente suspensos. Reforçamos que estamos trabalhando para reestabelecer o mais breve possível. Agradecemos a compreensão.",
-      variant: "urgent",
-    },
-    {
       title: "Lembrete",
       message: "Todas as amostras devem ser enviadas em temperatura adequada e acompanhadas de requisição. Para mais informações, consulte as instruções de envio de amostras.",
       variant: "default",
