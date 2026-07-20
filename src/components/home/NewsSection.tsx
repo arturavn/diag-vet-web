@@ -1,105 +1,54 @@
-
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, Loader2 } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Loader2 } from "lucide-react";
 import { useComunicados } from "@/hooks/useComunicados";
 
 const NewsSection = () => {
   const { comunicados, loading } = useComunicados();
-
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-  
-  const itemVariant = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-  };
-
-  // Pegar apenas os 3 comunicados mais recentes para a home
   const recentComunicados = comunicados.slice(0, 3);
 
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={container}
-      className="py-8"
-    >
-      <motion.div variants={itemVariant} className="text-center mb-12">
-        <span className="inline-block mb-3 px-4 py-1.5 bg-blue-100 text-brand-blue rounded-full text-sm font-medium">
-          Atualizações
-        </span>
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-montserrat">Notícias e Comunicados</h2>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Fique por dentro das últimas atualizações e novidades da DIAGNOSTIC
-        </p>
+    <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+        <span className="eyebrow">Atualizações</span>
+        <h2 className="display-title mt-5">Notícias e comunicados.</h2>
+        <p className="mt-6 max-w-sm leading-relaxed text-slate-600">Informações importantes para clientes, parceiros e profissionais da medicina veterinária.</p>
       </motion.div>
 
-      {loading ? (
-        <div className="flex items-center justify-center py-12">
-          <Loader2 className="h-8 w-8 animate-spin" />
-          <span className="ml-2">Carregando comunicados...</span>
-        </div>
-      ) : (
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          variants={container}
-        >
-          {recentComunicados.map((comunicado) => (
-            <motion.div key={comunicado.id} variants={itemVariant}>
-              <Card className="overflow-hidden border-none shadow-lg hover:shadow-xl transition-all duration-300 h-full hover:-translate-y-1 group">
-                {comunicado.image && (
-                  <div 
-                    className="h-48 w-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500"
-                    style={{ backgroundImage: `url(${comunicado.image})` }}
-                  />
-                )}
-                <CardHeader className="pb-2 relative">
-                  <CardDescription className="flex items-center text-brand-blue">
-                    <Calendar size={14} className="mr-2" /> {comunicado.date}
-                  </CardDescription>
-                  <CardTitle className="text-xl text-gray-900 group-hover:text-brand-blue transition-colors">
-                    {comunicado.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600">{comunicado.summary}</p>
-                </CardContent>
-                <CardFooter>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="border-brand-blue text-brand-blue hover:bg-brand-blue hover:text-white group"
-                    asChild
-                  >
-                    <Link to={`/comunicado/${comunicado.id}`} className="flex items-center">
-                      Ler mais 
-                      <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
-      )}
-
-      {!loading && comunicados.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-gray-500">Nenhum comunicado disponível no momento.</p>
-        </div>
-      )}
-    </motion.div>
+      <div className="border-t border-slate-200">
+        {loading ? (
+          <div className="flex items-center gap-3 py-12 text-slate-500">
+            <Loader2 className="h-5 w-5 animate-spin" />
+            Carregando comunicados...
+          </div>
+        ) : recentComunicados.length ? (
+          recentComunicados.map((comunicado, index) => (
+            <motion.article
+              key={comunicado.id}
+              className="group grid gap-5 border-b border-slate-200 py-7 sm:grid-cols-[90px_1fr_auto] sm:items-center"
+              initial={{ opacity: 0, x: 18 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.07 }}
+            >
+              <span className="flex items-center gap-2 text-xs font-medium text-slate-500"><CalendarDays className="h-4 w-4" />{comunicado.date}</span>
+              <div>
+                <h3 className="font-display text-lg font-semibold text-slate-950 transition-colors group-hover:text-brand-blue">{comunicado.title}</h3>
+                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500">{comunicado.summary}</p>
+              </div>
+              <Link to={`/comunicado/${comunicado.id}`} className="grid h-11 w-11 place-items-center border border-slate-200 text-slate-950 transition-all group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white" aria-label={`Ler ${comunicado.title}`}>
+                <ArrowUpRight className="h-5 w-5" />
+              </Link>
+            </motion.article>
+          ))
+        ) : (
+          <div className="border-b border-slate-200 py-12">
+            <p className="font-display text-lg font-semibold text-slate-900">Nenhum comunicado no momento.</p>
+            <p className="mt-2 text-sm text-slate-500">Novas atualizações serão publicadas aqui.</p>
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 

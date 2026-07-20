@@ -1,5 +1,6 @@
-import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Award, Microscope, UsersRound } from "lucide-react";
+import { motion } from "framer-motion";
 import HeroSection from "@/components/home/HeroSection";
 import ServicesCards from "@/components/home/ServicesCards";
 import AlertSection from "@/components/home/AlertSection";
@@ -8,196 +9,99 @@ import NewsSection from "@/components/home/NewsSection";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ResultsAccessSection from "@/components/home/ResultsAccessSection";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import ExpertiseGallery from "@/components/home/ExpertiseGallery";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      
-      <main className="flex-grow pt-24">
-        {/* Hero Section with Banner */}
-        <HeroSection />
-        
-        {/* Alert Section */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <AlertSection />
-          </div>
-        </section>
+const companyHighlights = [
+  { icon: Award, value: "25+", label: "anos dedicados à medicina veterinária" },
+  { icon: Microscope, value: "100+", label: "exames em um portfólio completo" },
+  { icon: UsersRound, value: "Equipe", label: "multidisciplinar e altamente qualificada" },
+];
 
-        {/* Results Access Section */}
-        <ResultsAccessSection />
-        
-        {/* Services Highlight */}
-        <section id="servicos" className="py-24 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <motion.div 
-              className="text-center mb-16"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
-              <span className="inline-block mb-3 px-4 py-1.5 bg-blue-100 text-brand-blue rounded-full text-sm font-medium">
-                Nossa Expertise
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-montserrat">Nossos Serviços</h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Oferecemos uma ampla gama de serviços de diagnóstico veterinário para animais de companhia e produção
-              </p>
+const Index = () => (
+  <div className="flex min-h-screen flex-col bg-white">
+    <Navbar />
+
+    <main className="flex-grow pt-[112px]">
+      <HeroSection />
+      <AlertSection />
+
+      <section id="servicos" className="section-space scroll-mt-24 bg-[#f5f8fa]">
+        <div className="site-container">
+          <div className="mb-14 grid gap-8 lg:grid-cols-[1fr_440px] lg:items-end">
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+              <span className="eyebrow">Nossa expertise</span>
+              <h2 className="display-title mt-5 max-w-3xl">Diagnóstico que acompanha toda a jornada do cuidado.</h2>
             </motion.div>
-            
-            <ServicesCards />
-            
-            <motion.div 
-              className="mt-16 text-center"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Button 
-                variant="default" 
-                size="lg" 
-                className="bg-brand-blue hover:bg-blue-700 rounded-full px-8 py-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5" 
-                asChild
-              >
-                <Link to="/servicos" className="text-base flex items-center">
-                  Ver todos os serviços
-                  <ArrowRight size={18} className="ml-2" />
-                </Link>
-              </Button>
-            </motion.div>
-          </div>
-        </section>
-        
-        {/* About Section */}
-        <section id="sobre" className="py-24">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-              <motion.div 
-                className="order-2 md:order-1"
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5 }}
-                viewport={{ once: true }}
-              >
-                <span className="inline-block mb-3 px-4 py-1.5 bg-blue-100 text-brand-blue rounded-full text-sm font-medium">
-                  Quem Somos
-                </span>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 font-montserrat">Sobre a DIAGNOSTIC</h2>
-                <p className="mb-6 text-gray-600 text-lg">
-                  Com mais de 25 anos de experiência, a DIAGNOSTIC é referência em diagnóstico veterinário,
-                  oferecendo um extenso portfólio de exames laboratoriais e diagnósticos por imagem para animais de companhia e produção.
-                </p>
-                <p className="mb-8 text-gray-600 text-lg">
-                  Nossa equipe técnica é formada por médicos veterinários, biólogos e farmacêuticos com
-                  especialização nas diversas áreas de atuação, garantindo resultados precisos e confiáveis.
-                </p>
-                <div className="flex flex-wrap gap-4">
-                  <Button 
-                    variant="default" 
-                    className="bg-brand-blue hover:bg-blue-700 rounded-full px-6 shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5" 
-                    asChild
-                  >
-                    <Link to="/empresa" className="flex items-center">
-                      Conheça nossa história
-                      <ArrowRight size={16} className="ml-2" />
-                    </Link>
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    className="border-brand-blue text-brand-blue hover:bg-brand-blue/10 rounded-full" 
-                    asChild
-                  >
-                    <Link to="/empresa#equipe">Conheça nossa equipe</Link>
-                  </Button>
-                </div>
-              </motion.div>
-              
-              <motion.div 
-                className="order-1 md:order-2"
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5 }}
-                viewport={{ once: true }}
-              >
-                <div className="rounded-3xl overflow-hidden shadow-xl h-full">
-                  <img 
-                    src="https://images.unsplash.com/photo-1465379944081-7f47de8d74ac" 
-                    alt="Laboratório DIAGNOSTIC" 
-                    className="w-full h-[350px] md:h-[450px] object-cover hover:scale-105 transition-transform duration-1000"
-                  />
-                </div>
-              </motion.div>
+            <div>
+              <p className="text-lg leading-relaxed text-slate-600">Soluções laboratoriais e suporte especializado para animais de companhia, equinos e produção animal.</p>
+              <Link to="/servicos" className="mt-6 inline-flex items-center gap-2 border-b border-slate-300 pb-1 text-sm font-bold text-slate-950 transition-colors hover:border-brand-blue hover:text-brand-blue">
+                Conhecer todos os serviços <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
-        </section>
-        
-        {/* Requisições Section */}
-        <section id="formularios" className="py-24 bg-gray-50">
-          <div className="container mx-auto px-4">
-            <DownloadSection />
-          </div>
-        </section>
-        
-        {/* News Section */}
-        <section className="py-24">
-          <div className="container mx-auto px-4">
-            <NewsSection />
-          </div>
-        </section>
-        
-        {/* CTA Section */}
-        <section className="bg-gradient-to-r from-brand-blue to-blue-700 text-white py-28">
-          <div className="container mx-auto px-4">
-            <motion.div 
-              className="max-w-3xl mx-auto text-center"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 font-montserrat">
-                Pronto para começar?
-              </h2>
-              <p className="mb-10 text-xl opacity-90 max-w-2xl mx-auto">
-                Acesse agora mesmo os resultados online ou entre em contato conosco para 
-                saber mais sobre nossos serviços de diagnóstico veterinário.
-              </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-6 max-w-md mx-auto">
-                <Button 
-                  className="bg-white text-brand-blue hover:bg-gray-100 rounded-full px-8 py-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1" 
-                  asChild
-                  size="lg"
-                >
-                  <a 
-                    href="https://diagnostic.meuresultado.com.br/login.asp"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-base"
-                  >
-                    Acessar Resultados
-                  </a>
-                </Button>
-                <Button 
-                  className="bg-gray-700 hover:bg-gray-800 rounded-full px-8 py-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1" 
-                  asChild
-                  size="lg"
-                >
-                  <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC." className="text-base">Entre em Contato</a>
-                </Button>
+          <ServicesCards />
+        </div>
+      </section>
+
+      <ResultsAccessSection />
+      <ExpertiseGallery />
+
+      <section id="sobre" className="section-space scroll-mt-24 overflow-hidden bg-[#eaf2f7]">
+        <div className="site-container grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-24">
+          <motion.div initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.25 }}>
+            <span className="eyebrow">Quem somos</span>
+            <h2 className="display-title mt-5 max-w-3xl">Precisão técnica com proximidade em cada atendimento.</h2>
+            <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed text-slate-600">
+              <p>A DIAGNOSTIC é referência em diagnóstico veterinário, com um portfólio completo de análises laboratoriais e apoio para diferentes espécies.</p>
+              <p>Médicos-veterinários, biólogos e farmacêuticos trabalham de forma integrada para entregar resultados confiáveis e suporte técnico para decisões mais seguras.</p>
+            </div>
+            <Link to="/empresa" className="mt-9 inline-flex items-center gap-3 bg-brand-blue px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#071b2c]">
+              Conheça a DIAGNOSTIC <ArrowRight className="h-4 w-4" />
+            </Link>
+          </motion.div>
+
+          <motion.div
+            className="divide-y divide-slate-300/80 border-y border-slate-300/80"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            {companyHighlights.map(({ icon: Icon, value, label }) => (
+              <div key={value} className="grid grid-cols-[52px_100px_1fr] items-center gap-4 py-7 sm:grid-cols-[60px_130px_1fr] sm:py-9">
+                <Icon className="h-7 w-7 text-brand-blue" strokeWidth={1.5} />
+                <strong className="font-display text-2xl text-[#071b2c] sm:text-3xl">{value}</strong>
+                <span className="text-sm leading-relaxed text-slate-600 sm:text-base">{label}</span>
               </div>
-            </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <section id="formularios" className="section-space scroll-mt-24 bg-[#f7f9fa]">
+        <div className="site-container"><DownloadSection /></div>
+      </section>
+
+      <section className="section-space bg-white">
+        <div className="site-container"><NewsSection /></div>
+      </section>
+
+      <section className="relative overflow-hidden bg-brand-blue py-20 text-white sm:py-24">
+        <div className="surface-grid absolute inset-0 opacity-20" />
+        <div className="site-container relative grid gap-9 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <span className="eyebrow text-blue-200 before:bg-blue-200">Atendimento especializado</span>
+            <h2 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">Como podemos apoiar sua rotina veterinária?</h2>
           </div>
-        </section>
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC." target="_blank" rel="noopener noreferrer" className="inline-flex min-w-56 items-center justify-between gap-4 bg-white px-6 py-4 text-sm font-bold text-brand-blue transition-colors hover:bg-[#6fd18b] hover:text-[#071b2c]">Falar com a equipe <ArrowUpRight className="h-5 w-5" /></a>
+            <a href="https://portal2.softeasy.com.br:444/?token=134" target="_blank" rel="noopener noreferrer" className="inline-flex min-w-56 items-center justify-between gap-4 border border-white/30 px-6 py-4 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white hover:text-brand-blue">Acessar resultados <ArrowUpRight className="h-5 w-5" /></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+);
 
 export default Index;

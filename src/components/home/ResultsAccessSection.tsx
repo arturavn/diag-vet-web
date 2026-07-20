@@ -1,161 +1,72 @@
-import React from "react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Check, Clock3, FileCheck2, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
-import { User, FileText, Laptop, Clock, ArrowRight } from "lucide-react";
 
-const ResultsAccessSection = () => {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-  
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
-  };
+const advantages = [
+  { icon: FileCheck2, title: "Laudos completos", text: "Informações organizadas para apoiar a conduta veterinária." },
+  { icon: Clock3, title: "Mais agilidade", text: "Resultados disponíveis assim que a análise for concluída." },
+  { icon: ShieldCheck, title: "Acesso protegido", text: "Ambiente individual e seguro para cada cliente." },
+];
 
-  return (
-    <section className="py-24 bg-gradient-to-br from-blue-50 via-white to-blue-50">
-      <motion.div 
-        className="container mx-auto px-4"
-        initial="hidden"
-        whileInView="show"
+const ResultsAccessSection = () => (
+  <section className="section-space overflow-hidden bg-[#071b2c] text-white">
+    <div className="site-container grid items-stretch gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
+      <motion.div
+        className="relative min-h-[440px] overflow-hidden bg-slate-900 lg:min-h-[660px]"
+        initial={{ opacity: 0, x: -24 }}
+        whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        variants={container}
+        transition={{ duration: 0.7 }}
       >
-        <div className="max-w-5xl mx-auto">
-          <motion.div className="text-center mb-16" variants={item}>
-            <span className="inline-block mb-3 px-4 py-1.5 bg-blue-100 text-brand-blue rounded-full text-sm font-medium">
-              Resultados Digitais
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 font-montserrat">
-              Acesso <span className="text-brand-blue">Rápido</span> e <span className="text-brand-blue">Seguro</span>
-            </h2>
-            <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-              Disponibilizamos seus resultados de forma ágil, segura e eficiente.
-              Acesse nossa plataforma digital ou baixe nosso app.
-            </p>
-          </motion.div>
-
-          <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"
-            variants={container}
-          >
-            <motion.div variants={item}>
-              <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-6 h-full border border-gray-100">
-                <div className="inline-flex items-center justify-center h-16 w-16 rounded-xl bg-gradient-to-br from-blue-100 to-blue-200 text-brand-blue mb-6">
-                  <Laptop size={32} />
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-900">Plataforma Web</h3>
-                <p className="text-gray-600">
-                  Acesse todos os seus resultados diretamente do seu computador ou qualquer dispositivo.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div variants={item}>
-              <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-6 h-full border border-gray-100">
-                <div className="inline-flex items-center justify-center h-16 w-16 rounded-xl bg-gradient-to-br from-blue-100 to-blue-200 text-brand-blue mb-6">
-                  <FileText size={32} />
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-900">Laudos Completos</h3>
-                <p className="text-gray-600">
-                  Visualize e baixe laudos detalhados com todas as informações necessárias.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div variants={item}>
-              <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-6 h-full border border-gray-100">
-                <div className="inline-flex items-center justify-center h-16 w-16 rounded-xl bg-gradient-to-br from-blue-100 to-blue-200 text-brand-blue mb-6">
-                  <Clock size={32} />
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-900">Agilidade</h3>
-                <p className="text-gray-600">
-                  Receba notificações automáticas quando seus resultados estiverem prontos.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div variants={item}>
-              <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 p-6 h-full border border-gray-100">
-                <div className="inline-flex items-center justify-center h-16 w-16 rounded-xl bg-gradient-to-br from-blue-100 to-blue-200 text-brand-blue mb-6">
-                  <User size={32} />
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-gray-900">Acesso Seguro</h3>
-                <p className="text-gray-600">
-                  Suas informações estão protegidas com nosso sistema de autenticação avançado.
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          <motion.div variants={item}>
-            <div className="bg-gradient-to-r from-brand-blue to-blue-700 rounded-3xl shadow-xl overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div className="p-8 md:p-12 flex flex-col justify-center text-white">
-                  <h3 className="text-2xl md:text-3xl font-bold mb-4 font-montserrat">
-                    Acesse seus resultados em poucos cliques
-                  </h3>
-                  <p className="mb-8 opacity-90 text-lg">
-                    Entre na nossa plataforma digital para visualizar seus resultados.
-                    Rápido, seguro e com informações detalhadas para você e o veterinário.
-                  </p>
-                  <div className="flex flex-wrap gap-4">
-                    <Button 
-                      size="lg" 
-                      className="bg-white text-brand-blue hover:bg-gray-100 rounded-full px-8 py-6 shadow-md"
-                      asChild
-                    >
-                      <a 
-                        href="https://diagnostic.meuresultado.com.br/login.asp"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center text-base"
-                      >
-                        <User className="mr-2 h-5 w-5" />
-                        Área do Cliente
-                      </a>
-                    </Button>
-                    <Button 
-                      size="lg" 
-                      variant="outline" 
-                      className="text-white border-white/30 hover:bg-white/10 hover:text-white rounded-full px-8 py-6"
-                      asChild
-                    >
-                      <a 
-                        href="https://diagnostic.meuresultado.com.br/login.asp"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center text-base"
-                      >
-                        Saiba Mais
-                        <ArrowRight className="ml-2 h-5 w-5" />
-                      </a>
-                    </Button>
-                  </div>
-                </div>
-                <div className="hidden md:block relative h-full min-h-[300px]">
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                    style={{ 
-                      backgroundImage: `url(https://images.unsplash.com/photo-1586772002345-339f8042a777)`,
-                      clipPath: "polygon(15% 0, 100% 0%, 100% 100%, 0% 100%)"
-                    }}
-                  />
-                </div>
-              </div>
-            </div>
-          </motion.div>
+        <img
+          src="/images/site/hero-laboratorio-pet.png"
+          alt="Profissional em laboratório veterinário junto a um cão"
+          className="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#071b2c]/95 via-[#071b2c]/15 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-7 sm:p-10">
+          <div className="inline-flex items-center gap-2 border border-white/20 bg-[#071b2c]/65 px-4 py-3 text-sm backdrop-blur-md">
+            <span className="grid h-6 w-6 place-items-center bg-[#54bc72] text-[#071b2c]"><Check className="h-4 w-4" /></span>
+            Plataforma disponível 24 horas por dia
+          </div>
         </div>
       </motion.div>
-    </section>
-  );
-};
+
+      <motion.div
+        className="flex flex-col justify-center"
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.65 }}
+      >
+        <span className="eyebrow text-[#6fd18b] before:bg-[#6fd18b]">Resultados digitais</span>
+        <h2 className="display-title mt-6 max-w-2xl text-white">Informação certa, no tempo da decisão clínica.</h2>
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300">
+          Consulte, visualize e baixe seus resultados em um ambiente digital simples, rápido e preparado para a rotina do médico-veterinário.
+        </p>
+
+        <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
+          {advantages.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="grid gap-4 py-6 sm:grid-cols-[48px_150px_1fr] sm:items-center">
+              <Icon className="h-6 w-6 text-[#6fd18b]" strokeWidth={1.6} />
+              <h3 className="font-display text-base font-semibold">{title}</h3>
+              <p className="text-sm leading-relaxed text-slate-400">{text}</p>
+            </div>
+          ))}
+        </div>
+
+        <a
+          href="https://portal2.softeasy.com.br:444/?token=134"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-10 inline-flex w-fit items-center gap-3 bg-white px-7 py-4 text-sm font-bold text-[#071b2c] transition-colors hover:bg-[#6fd18b]"
+        >
+          Acessar área do cliente
+          <ArrowUpRight className="h-5 w-5" />
+        </a>
+      </motion.div>
+    </div>
+  </section>
+);
 
 export default ResultsAccessSection;

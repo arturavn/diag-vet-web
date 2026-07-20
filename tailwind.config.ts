@@ -69,8 +69,10 @@ export default {
 				},
 			},
 			fontFamily: {
-				montserrat: ['Montserrat', 'sans-serif'],
-				poppins: ['Poppins', 'sans-serif'],
+				montserrat: ['Manrope', 'sans-serif'],
+				poppins: ['DM Sans', 'sans-serif'],
+				display: ['Manrope', 'sans-serif'],
+				body: ['DM Sans', 'sans-serif'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

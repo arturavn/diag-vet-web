@@ -1,14 +1,28 @@
 import { motion } from "framer-motion";
-import { Microscope, FlaskConical, TestTube, Heart, X, Clock, FileText } from "lucide-react";
+import { ArrowUpRight, Microscope, FlaskConical, TestTube, Heart, Clock, FileText } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { useState } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+
+interface ExamItem {
+  description: string;
+  codigo: string;
+  amostra: string;
+  resultado: string;
+}
+
+interface ExamData {
+  icon: string;
+  title: string;
+  description?: string;
+  codigo?: string;
+  amostra?: string;
+  resultado?: string;
+  items?: ExamItem[];
+}
 
 const Exames = () => {
-  const [selectedExame, setSelectedExame] = useState<string | null>(null);
-
-  const examDetails = {
+  const examDetails: Record<string, ExamData> = {
     "Análise de Água": {
       icon: "🧪",
       title: "Análise da Água",
@@ -220,14 +234,14 @@ const Exames = () => {
     { nome: "PERFIL", icon: Heart }
   ];
 
-  const renderExamInfo = (examData: any) => {
+  const renderExamInfo = (examData: ExamData) => {
     if (examData.items) {
       return (
         <div className="space-y-6">
-          {examData.items.map((item: any, index: number) => (
-            <div key={index} className="bg-gray-50 p-4 rounded-lg">
-              <h4 className="font-semibold text-gray-900 mb-3">{item.description}</h4>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          {examData.items.map((item, index) => (
+            <div key={index} className="border border-slate-200 bg-slate-50 p-5">
+              <h4 className="mb-4 font-display font-semibold text-slate-950">{item.description}</h4>
+              <div className="grid grid-cols-1 gap-4 text-sm text-slate-600 md:grid-cols-3">
                 <div className="flex items-center">
                   <FileText className="w-4 h-4 text-brand-blue mr-2" />
                   <span className="font-medium">Código:</span>
@@ -250,9 +264,9 @@ const Exames = () => {
       );
     } else {
       return (
-        <div className="bg-gray-50 p-4 rounded-lg">
-          <p className="text-gray-700 mb-4">{examData.description}</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div className="border border-slate-200 bg-slate-50 p-5">
+          <p className="mb-4 text-slate-700">{examData.description}</p>
+          <div className="grid grid-cols-1 gap-4 text-sm text-slate-600 md:grid-cols-3">
             <div className="flex items-center">
               <FileText className="w-4 h-4 text-brand-blue mr-2" />
               <span className="font-medium">Código:</span>
@@ -275,25 +289,31 @@ const Exames = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[#f6f9fb]">
       <Navbar />
-      
-      <main className="flex-grow pt-32">
-        <div className="container mx-auto px-4">
+
+      <main className="flex-grow pt-[112px]">
+        <header className="bg-[#071b2c] py-20 text-white sm:py-28">
+          <div className="site-container grid gap-9 lg:grid-cols-[1fr_440px] lg:items-end">
           <motion.div 
-            className="text-center mb-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-montserrat">Exames</h1>
-            <div className="w-24 h-1 bg-brand-blue mx-auto mb-6"></div>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Oferecemos uma ampla gama de exames laboratoriais com mais de 100 análises distintas para atender todas as necessidades veterinárias.
-            </p>
+            <span className="eyebrow text-[#6fd18b] before:bg-[#6fd18b]">Portfólio laboratorial</span>
+            <h1 className="mt-6 max-w-4xl font-display text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl">Exames para investigar com confiança.</h1>
           </motion.div>
+          <p className="text-lg leading-relaxed text-slate-300">Mais de 100 análises para apoiar a prevenção, o diagnóstico e o acompanhamento de diferentes espécies.</p>
+          </div>
+        </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
+        <section className="section-space">
+          <div className="site-container">
+          <div className="mb-12 flex flex-col gap-4 border-b border-slate-200 pb-8 sm:flex-row sm:items-end sm:justify-between">
+            <div><span className="eyebrow">Especialidades</span><h2 className="mt-5 font-display text-3xl font-semibold text-[#071b2c] sm:text-4xl">Encontre a análise que você procura.</h2></div>
+            <p className="max-w-md text-sm leading-relaxed text-slate-500">Selecione os itens disponíveis para consultar amostra, código e prazo estimado.</p>
+          </div>
+          <div className="grid grid-cols-1 border-l border-t border-slate-200 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {exames.map((exame, index) => {
               const IconComponent = exame.icon;
               const hasDetails = examDetails[exame.nome as keyof typeof examDetails];
@@ -301,7 +321,7 @@ const Exames = () => {
               return (
                 <motion.div
                   key={exame.nome}
-                  className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 group hover:-translate-y-1"
+                  className="group min-h-[230px] border-b border-r border-slate-200 bg-white p-6 transition-colors duration-500 hover:bg-[#eaf2f7]"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.05 }}
@@ -309,24 +329,25 @@ const Exames = () => {
                   {hasDetails ? (
                     <Dialog>
                       <DialogTrigger asChild>
-                        <div className="flex flex-col items-center text-center cursor-pointer">
-                          <div className="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-blue/20 transition-colors">
-                            <IconComponent className="w-8 h-8 text-brand-blue" />
+                        <button type="button" className="flex h-full w-full cursor-pointer flex-col items-start text-left">
+                          <div className="grid h-11 w-11 place-items-center border border-slate-200 text-brand-blue transition-all group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white">
+                            <IconComponent className="h-5 w-5" strokeWidth={1.6} />
                           </div>
-                          <h3 className="text-lg font-semibold text-gray-900 mb-2 font-montserrat">
+                          <h3 className="mt-10 font-display text-lg font-semibold leading-snug text-slate-950">
                             {exame.nome}
                           </h3>
-                          <p className="text-sm text-gray-600">
-                            Clique para ver detalhes do exame
+                          <p className="mt-3 text-sm text-brand-blue">
+                            Consultar detalhes →
                           </p>
-                        </div>
+                        </button>
                       </DialogTrigger>
-                      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                      <DialogContent className="max-h-[80vh] max-w-4xl overflow-y-auto rounded-none border-slate-200">
                         <DialogHeader>
-                          <DialogTitle className="text-2xl font-bold text-brand-blue flex items-center">
+                          <DialogTitle className="flex items-center font-display text-2xl font-semibold text-[#071b2c]">
                             <span className="text-3xl mr-3">{hasDetails.icon}</span>
                             {hasDetails.title}
                           </DialogTitle>
+                          <DialogDescription>Informações de código, amostra e prazo estimado para esta análise.</DialogDescription>
                         </DialogHeader>
                         <div className="mt-6">
                           {renderExamInfo(hasDetails)}
@@ -334,14 +355,14 @@ const Exames = () => {
                       </DialogContent>
                     </Dialog>
                   ) : (
-                    <div className="flex flex-col items-center text-center">
-                      <div className="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-blue/20 transition-colors">
-                        <IconComponent className="w-8 h-8 text-brand-blue" />
+                    <div className="flex h-full flex-col items-start text-left">
+                      <div className="grid h-11 w-11 place-items-center border border-slate-200 text-brand-blue transition-all group-hover:border-brand-blue group-hover:bg-brand-blue group-hover:text-white">
+                        <IconComponent className="h-5 w-5" strokeWidth={1.6} />
                       </div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-2 font-montserrat">
+                      <h3 className="mt-10 font-display text-lg font-semibold leading-snug text-slate-950">
                         {exame.nome}
                       </h3>
-                      <p className="text-sm text-gray-600">
+                      <p className="mt-3 text-sm leading-relaxed text-slate-500">
                         Análise especializada com equipamentos de última geração
                       </p>
                     </div>
@@ -352,23 +373,23 @@ const Exames = () => {
           </div>
 
           <motion.div
-            className="bg-gradient-to-r from-brand-blue to-blue-700 text-white p-8 rounded-2xl text-center"
+            className="mt-14 grid gap-8 bg-brand-blue p-8 text-white sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.8 }}
           >
-            <h2 className="text-2xl font-bold mb-4 font-montserrat">Precisa de mais informações?</h2>
-            <p className="text-lg mb-6 opacity-90">
-              Nossa equipe está pronta para orientá-lo na escolha do exame correto
-            </p>
+            <div><h2 className="font-display text-3xl font-semibold">Precisa de mais informações?</h2><p className="mt-3 text-lg text-blue-100">Nossa equipe está pronta para orientar você na escolha do exame correto.</p></div>
             <a 
               href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre os exames do DIAGNOSTIC."
-              className="inline-block bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-full font-semibold transition-colors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-between gap-5 bg-white px-7 py-4 text-sm font-bold text-brand-blue transition-colors hover:bg-[#6fd18b] hover:text-[#071b2c]"
             >
-              Fale Conosco
+              Falar com a equipe <ArrowUpRight className="h-5 w-5" />
             </a>
           </motion.div>
         </div>
+        </section>
       </main>
       
       <Footer />

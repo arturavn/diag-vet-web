@@ -1,130 +1,52 @@
-
 import { motion } from "framer-motion";
-import { UserPlus, Users, Truck, BookOpen } from "lucide-react";
+import { ArrowUpRight, BookOpen, Truck, UserPlus, Users } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const Servicos = () => {
-  const servicos = [
-    {
-      titulo: "CADASTRO DE CLÍNICAS",
-      descricao: "Processo simplificado para cadastrar sua clínica veterinária em nosso sistema e ter acesso completo aos nossos serviços.",
-      icon: UserPlus,
-      cor: "bg-blue-500"
-    },
-    {
-      titulo: "CADASTRO DE CLIENTES",
-      descricao: "Registre seus clientes de forma rápida e segura, mantendo todas as informações organizadas e acessíveis.",
-      icon: Users,
-      cor: "bg-green-500"
-    },
-    {
-      titulo: "COLETA DE MATERIAL",
-      descricao: "Serviço de coleta especializado com nossa equipe treinada, garantindo a integridade das amostras.",
-      icon: Truck,
-      cor: "bg-orange-500"
-    },
-    {
-      titulo: "ASSESSORIA CIENTÍFICA",
-      descricao: "Suporte técnico especializado com nossa equipe de veterinários para orientação em diagnósticos e tratamentos.",
-      icon: BookOpen,
-      cor: "bg-purple-500"
-    }
-  ];
+const servicos = [
+  { titulo: "Cadastro de clínicas", descricao: "Um processo direto para cadastrar sua clínica, organizar o atendimento e ter acesso aos serviços do laboratório.", icon: UserPlus },
+  { titulo: "Cadastro de clientes", descricao: "Informações organizadas e acessíveis para simplificar o fluxo entre clínica, tutor e laboratório.", icon: Users },
+  { titulo: "Coleta de material", descricao: "Equipe treinada e protocolos definidos para preservar a integridade das amostras em todo o percurso.", icon: Truck },
+  { titulo: "Assessoria científica", descricao: "Suporte técnico de médicos-veterinários para orientar a investigação diagnóstica e a interpretação dos resultados.", icon: BookOpen },
+];
 
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      
-      <main className="flex-grow pt-32">
-        <div className="container mx-auto px-4">
-          <motion.div 
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 font-montserrat">Nossos Serviços</h1>
-            <div className="w-24 h-1 bg-brand-blue mx-auto mb-6"></div>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Oferecemos uma gama completa de serviços para facilitar o relacionamento com nossos parceiros e garantir a melhor experiência.
-            </p>
+const Servicos = () => (
+  <div className="flex min-h-screen flex-col bg-[#f7f9fa]">
+    <Navbar />
+    <main className="flex-grow pt-[112px]">
+      <header className="bg-white py-20 sm:py-28">
+        <div className="site-container grid gap-8 lg:grid-cols-[1fr_440px] lg:items-end">
+          <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }}>
+            <span className="eyebrow">Nossos serviços</span>
+            <h1 className="mt-6 max-w-4xl font-display text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-[#071b2c] sm:text-6xl lg:text-7xl">Suporte especializado em cada etapa.</h1>
           </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
-            {servicos.map((servico, index) => {
-              const IconComponent = servico.icon;
-              return (
-                <motion.div
-                  key={servico.titulo}
-                  className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 group hover:-translate-y-2"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <div className={`${servico.cor} p-8 text-white relative overflow-hidden`}>
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
-                    <div className="relative z-10">
-                      <IconComponent className="w-12 h-12 mb-4" />
-                      <h3 className="text-2xl font-bold font-montserrat">
-                        {servico.titulo}
-                      </h3>
-                    </div>
-                  </div>
-                  <div className="p-8">
-                    <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                      {servico.descricao}
-                    </p>
-                    <a 
-                      href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre os serviços do DIAGNOSTIC."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center ${servico.cor} text-white px-6 py-3 rounded-full font-semibold hover:opacity-90 transition-opacity group-hover:shadow-lg`}
-                    >
-                      Saiba mais
-                    </a>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <motion.div
-            className="bg-gray-50 p-12 rounded-2xl text-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-          >
-            <h2 className="text-3xl font-bold text-gray-900 mb-6 font-montserrat">
-              Precisa de Ajuda?
-            </h2>
-            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-              Nossa equipe está sempre disponível para auxiliar você em qualquer dúvida sobre nossos serviços. 
-              Entre em contato e descubra como podemos ajudar sua clínica.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre os serviços do DIAGNOSTIC."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-brand-blue text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
-              >
-                Fale Conosco via WhatsApp
-              </a>
-              <a 
-                href="tel:+5561996490628"
-                className="border-2 border-brand-blue text-brand-blue px-8 py-4 rounded-full font-semibold hover:bg-brand-blue hover:text-white transition-colors"
-              >
-                Ligar: (61) 99649-0628
-              </a>
-            </div>
-          </motion.div>
+          <p className="text-lg leading-relaxed text-slate-600">Uma operação integrada para facilitar a rotina dos parceiros, proteger as amostras e apoiar decisões clínicas mais seguras.</p>
         </div>
-      </main>
-      
-      <Footer />
-    </div>
-  );
-};
+      </header>
+
+      <section className="pb-24 sm:pb-32">
+        <div className="site-container grid border-l border-t border-slate-200 lg:grid-cols-2">
+          {servicos.map(({ titulo, descricao, icon: Icon }, index) => (
+            <motion.article key={titulo} className="group relative min-h-[360px] border-b border-r border-slate-200 bg-white p-8 transition-colors duration-500 hover:bg-[#eaf2f7] sm:p-11" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.08 }}>
+              <span className="absolute right-8 top-8 font-display text-xs font-bold tracking-[0.16em] text-slate-400">0{index + 1}</span>
+              <div className="grid h-14 w-14 place-items-center bg-brand-blue text-white"><Icon className="h-7 w-7" strokeWidth={1.6} /></div>
+              <h2 className="mt-16 max-w-md font-display text-3xl font-semibold leading-tight text-[#071b2c]">{titulo}</h2>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">{descricao}</p>
+              <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre os serviços do DIAGNOSTIC." target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 border-b border-slate-300 pb-1 text-sm font-bold text-slate-950 transition-colors hover:border-brand-blue hover:text-brand-blue">Solicitar informações <ArrowUpRight className="h-4 w-4" /></a>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-[#071b2c] py-20 text-white">
+        <div className="site-container grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div><span className="eyebrow text-[#6fd18b] before:bg-[#6fd18b]">Atendimento</span><h2 className="mt-5 max-w-3xl font-display text-4xl font-semibold tracking-tight">Precisa organizar uma coleta ou entender qual serviço atende sua rotina?</h2></div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col"><a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre os serviços do DIAGNOSTIC." target="_blank" rel="noopener noreferrer" className="inline-flex min-w-56 items-center justify-between bg-[#6fd18b] px-6 py-4 text-sm font-bold text-[#071b2c]">Falar pelo WhatsApp <ArrowUpRight className="h-5 w-5" /></a><a href="tel:+5561996490628" className="inline-flex min-w-56 items-center justify-between border border-white/25 px-6 py-4 text-sm font-bold text-white transition-colors hover:bg-white hover:text-[#071b2c]">(61) 99649-0628 <ArrowUpRight className="h-5 w-5" /></a></div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+);
 
 export default Servicos;
