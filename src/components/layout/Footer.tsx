@@ -1,145 +1,69 @@
 import { Link } from "react-router-dom";
-import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 
-const Footer = () => {
-  return (
-    <footer className="bg-brand-blue text-white">
-      <div className="container mx-auto px-4 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div>
-            <img src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" alt="DIAGNOSTIC Logo" className="h-14 bg-white px-3 py-2 rounded mb-4" />
-            <p className="text-sm mb-4">
-              Centro de Diagnóstico Veterinário com mais de 25 anos de experiência em 
-              análises laboratoriais e diagnóstico por imagem para animais.
-            </p>
-            <div className="flex space-x-4">
-              <a href="#" className="hover:text-gray-300" aria-label="Facebook">
-                <Facebook size={20} />
-              </a>
-              <a href="#" className="hover:text-gray-300" aria-label="Instagram">
-                <Instagram size={20} />
-              </a>
-              <a href="#" className="hover:text-gray-300" aria-label="Youtube">
-                <Youtube size={20} />
-              </a>
-            </div>
+const partners = [
+  { src: "/lovable-uploads/15172263-4843-4f6d-83e6-3af126fea4e3.png", alt: "INMETRO - Rede Brasileira de Laboratórios de Ensaio", href: "http://www.inmetro.gov.br/laboratorios/rble/detalhe_laboratorio.asp?nom_apelido=DIAGNOSTIC" },
+  { src: "/lovable-uploads/0b719642-3419-4632-af0b-c75f29356a5f.png", alt: "Rede Metrológica RS" },
+  { src: "/lovable-uploads/379c03aa-834d-485a-8ea6-b8dd65103a56.png", alt: "MAPA - Ministério da Agricultura e Pecuária" },
+  { src: "/lovable-uploads/adc5a850-be52-4977-96d2-e446d664845d.png", alt: "Latin American Quality Institute" },
+  { src: "/lovable-uploads/b24d1c14-07dd-4abf-8250-3ea0f9bfa91f.png", alt: "Prêmio Qualidade Brasil 2015" },
+  { src: "/lovable-uploads/d70daa97-f1e2-4d25-84c0-39aa7e110c85.png", alt: "Latin American Quality Awards 2016" },
+  { src: "/lovable-uploads/9c5920fd-4f42-42d8-bc80-d3772e37cc35.png", alt: "Águia Americana Selo de Qualidade" },
+];
+
+const Footer = () => (
+  <footer className="bg-[#041420] text-white">
+    <div className="site-container">
+      <div className="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-[1.35fr_0.65fr_1fr] lg:gap-20">
+        <div>
+          <img src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" alt="DIAGNOSTIC" className="h-14 w-auto bg-white px-3 py-2" />
+          <p className="mt-7 max-w-md text-base leading-relaxed text-slate-400">Há mais de 25 anos, transformamos conhecimento técnico e tecnologia em diagnósticos veterinários confiáveis.</p>
+          <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC." target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-3 border-b border-white/25 pb-1 text-sm font-bold transition-colors hover:border-[#6fd18b] hover:text-[#6fd18b]">
+            Fale com nossa equipe <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+
+        <nav aria-label="Links do rodapé">
+          <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-[#6fd18b]">Navegação</p>
+          <div className="mt-6 flex flex-col gap-4 text-sm text-slate-300">
+            <Link to="/empresa" className="transition-colors hover:text-white">A empresa</Link>
+            <Link to="/servicos" className="transition-colors hover:text-white">Serviços</Link>
+            <Link to="/exames" className="transition-colors hover:text-white">Exames</Link>
+            <a href="/#formularios" className="transition-colors hover:text-white">Formulários</a>
+            <a href="https://unityvet.com.br/user/login" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">Requisição AIE e Mormo</a>
           </div>
+        </nav>
 
-          <div className="pr-4">
-            <h3 className="text-lg font-semibold mb-4 font-montserrat">Contato</h3>
-            <div className="space-y-4">
-              <div className="flex items-start">
-                <Phone size={18} className="mr-3 mt-1 flex-shrink-0" />
-                <div>
-                  <p className="break-words">(61) 99649-0628</p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <Mail size={18} className="mr-3 mt-1 flex-shrink-0" />
-                <p className="break-words">sac@laboratoriodiagnostic.com.br</p>
-              </div>
-              <div className="flex items-start">
-                <MapPin size={18} className="mr-3 mt-1 flex-shrink-0" />
-                <p className="break-words">Parque de Exposições Agropecuárias Granja do Torto<br />Galpão B - CEP: 70.636-100 / Brasília - DF</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="pl-2">
-            <h3 className="text-lg font-semibold mb-4 font-montserrat">Certificações e Credenciamentos</h3>
-            <div className="space-y-4">
-              {/* INMETRO Badge */}
-              <div>
-                <a 
-                  href="http://www.inmetro.gov.br/laboratorios/rble/detalhe_laboratorio.asp?nom_apelido=DIAGNOSTIC"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block hover:opacity-80 transition-opacity"
-                >
-                  <img 
-                    src="/lovable-uploads/15172263-4843-4f6d-83e6-3af126fea4e3.png" 
-                    alt="INMETRO - Rede Brasileira de Laboratórios de Ensaio" 
-                    className="h-14 w-auto mb-3"
-                  />
-                </a>
-              </div>
-
-              {/* Rede Metrológica RS */}
-              <div>
-                <img 
-                  src="/lovable-uploads/0b719642-3419-4632-af0b-c75f29356a5f.png" 
-                  alt="Rede Metrológica RS" 
-                  className="h-10 w-auto mb-3"
-                />
-              </div>
-
-              {/* MAPA */}
-              <div>
-                <img 
-                  src="/lovable-uploads/379c03aa-834d-485a-8ea6-b8dd65103a56.png" 
-                  alt="MAPA - Ministério da Agricultura e Pecuária" 
-                  className="h-10 w-auto"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-semibold mb-4 font-montserrat">Premiações</h3>
-            <div className="space-y-4">
-              {/* Latin American Quality Institute */}
-              <div>
-                <img 
-                  src="/lovable-uploads/adc5a850-be52-4977-96d2-e446d664845d.png" 
-                  alt="Latin American Quality Institute" 
-                  className="h-10 w-auto mb-3"
-                />
-              </div>
-
-              {/* Prêmio Qualidade Brasil 2015 */}
-              <div>
-                <img 
-                  src="/lovable-uploads/b24d1c14-07dd-4abf-8250-3ea0f9bfa91f.png" 
-                  alt="Prêmio Qualidade Brasil 2015" 
-                  className="h-14 w-auto mb-3"
-                />
-              </div>
-
-              {/* Latin American Quality Awards 2016 */}
-              <div>
-                <img 
-                  src="/lovable-uploads/d70daa97-f1e2-4d25-84c0-39aa7e110c85.png" 
-                  alt="Latin American Quality Awards 2016" 
-                  className="h-14 w-auto mb-3"
-                />
-              </div>
-
-              {/* Águia Americana Selo de Qualidade */}
-              <div>
-                <img 
-                  src="/lovable-uploads/9c5920fd-4f42-42d8-bc80-d3772e37cc35.png" 
-                  alt="Águia Americana Selo de Qualidade" 
-                  className="h-10 w-auto"
-                />
-              </div>
-            </div>
+        <div>
+          <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-[#6fd18b]">Contato</p>
+          <div className="mt-6 space-y-5 text-sm leading-relaxed text-slate-300">
+            <a href="tel:+5561996490628" className="flex items-start gap-3 transition-colors hover:text-white"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#6fd18b]" />(61) 99649-0628</a>
+            <a href="mailto:sac@laboratoriodiagnostic.com.br" className="flex items-start gap-3 break-all transition-colors hover:text-white"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#6fd18b]" />sac@laboratoriodiagnostic.com.br</a>
+            <p className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#6fd18b]" /><span>Parque de Exposições Agropecuárias Granja do Torto<br />Galpão B · Brasília — DF · 70.636-100</span></p>
           </div>
         </div>
       </div>
-      <div className="py-4 bg-[#1e4580] text-center text-sm">
-        <div className="container mx-auto flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-4">
-          <p>&copy; {new Date().getFullYear()} DIAGNOSTIC - Centro de Diagnóstico Veterinário. Todos os direitos reservados.</p>
-          <span className="hidden sm:inline">•</span>
-          <p>
-            Desenvolvido por{" "}
-            <a href="https://www.vieiranunes.com/" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-gray-300 transition-colors font-medium">
-              VieiraNunes
-            </a>
-          </p>
+
+      <div className="border-b border-white/10 py-9">
+        <p className="mb-6 font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Certificações, credenciamentos e reconhecimentos</p>
+        <div className="grid grid-cols-2 gap-px overflow-hidden bg-white/10 sm:grid-cols-4 lg:grid-cols-7">
+          {partners.map((partner) => {
+            const logo = <img src={partner.src} alt={partner.alt} className="max-h-11 max-w-[110px] object-contain" loading="lazy" />;
+            return partner.href ? (
+              <a key={partner.alt} href={partner.href} target="_blank" rel="noopener noreferrer" className="grid min-h-24 place-items-center bg-white p-4 transition-colors hover:bg-slate-100">{logo}</a>
+            ) : (
+              <div key={partner.alt} className="grid min-h-24 place-items-center bg-white p-4">{logo}</div>
+            );
+          })}
         </div>
       </div>
-    </footer>
-  );
-};
+
+      <div className="flex flex-col gap-2 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} DIAGNOSTIC. Todos os direitos reservados.</p>
+        <p>Desenvolvido por <a href="https://aegiscore.com.br/" target="_blank" rel="noopener noreferrer" className="text-slate-300 transition-colors hover:text-white">AegisCore</a></p>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

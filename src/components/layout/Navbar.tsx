@@ -1,9 +1,11 @@
-
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Menu, X, Search } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+
+const resultUrl = "https://portal2.softeasy.com.br:444/?token=134";
+const requisitionUrl = "https://unityvet.com.br/user/login";
+const whatsappUrl = "https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC.";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,276 +14,114 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleServicesClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (location.pathname === '/') {
-      // Se estamos na página inicial, rolar para a seção de serviços
-      const servicesSection = document.querySelector('#servicos');
-      if (servicesSection) {
-        servicesSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      // Se estamos em outra página, navegar para a página inicial e depois rolar
-      navigate('/');
-      setTimeout(() => {
-        const servicesSection = document.querySelector('#servicos');
-        if (servicesSection) {
-          servicesSection.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
-    }
-    setIsOpen(false);
-  };
+  useEffect(() => setIsOpen(false), [location.pathname]);
 
-  const handleSobreClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (location.pathname === '/') {
-      // Se estamos na página inicial, rolar para a seção sobre
-      const aboutSection = document.querySelector('#sobre');
-      if (aboutSection) {
-        aboutSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      // Se estamos em outra página, navegar para a página inicial e depois rolar
-      navigate('/');
-      setTimeout(() => {
-        const aboutSection = document.querySelector('#sobre');
-        if (aboutSection) {
-          aboutSection.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
-    }
+  const scrollToSection = (id: string) => (event: React.MouseEvent) => {
+    event.preventDefault();
     setIsOpen(false);
-  };
-
-  const handleFormulariosClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (location.pathname === '/') {
-      // Se estamos na página inicial, rolar para a seção de formulários
-      const formulariosSection = document.querySelector('#formularios');
-      if (formulariosSection) {
-        formulariosSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      // Se estamos em outra página, navegar para a página inicial e depois rolar
-      navigate('/');
-      setTimeout(() => {
-        const formulariosSection = document.querySelector('#formularios');
-        if (formulariosSection) {
-          formulariosSection.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
+    if (location.pathname !== "/") {
+      navigate(`/#${id}`);
+      window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 120);
+      return;
     }
-    setIsOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   const navItems = [
-    { 
-      label: "Home", 
-      path: "/" 
-    },
-    { 
-      label: "Sobre", 
-      onClick: handleSobreClick
-    },
-    { 
-      label: "Serviços", 
-      onClick: handleServicesClick
-    },
-    { 
-      label: "Empresa", 
-      path: "/empresa"
-    },
-    { 
-      label: "Exames", 
-      path: "/exames"
-    },
-    { 
-      label: "Formulários e Requisições", 
-      onClick: handleFormulariosClick
-    }
+    { label: "Início", path: "/" },
+    { label: "Serviços", onClick: scrollToSection("servicos") },
+    { label: "Exames", path: "/exames" },
+    { label: "A empresa", path: "/empresa" },
+    { label: "Formulários", onClick: scrollToSection("formularios") },
   ];
 
   return (
-    <header 
-      className={`w-full fixed top-0 z-50 transition-all duration-500 ${
-        isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-transparent'
-      }`}
-    >
-      {/* Top bar with access to results */}
-      <div className="bg-gray-200 text-gray-700 py-2.5">
-        <div className="container mx-auto flex justify-between items-center px-4">
-          <div className="flex items-center space-x-4">
-            <span className="text-sm font-medium">Central de Atendimento: (61) 99649-0628</span>
-          </div>
-          <div className="flex items-center space-x-3">
-            <a 
-              href="https://portal2.softeasy.com.br:444/?token=134"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center px-6 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-full transition-all duration-300 font-medium text-sm"
-            >
-              <span>Área de Resultados</span>
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="h-9 bg-[#071b2b] text-white">
+        <div className="site-container flex h-full items-center justify-between text-[0.72rem] font-medium tracking-wide text-white/75">
+          <div className="flex items-center gap-5">
+            <a href="tel:+5561996490628" className="flex items-center gap-2 transition-colors hover:text-white">
+              <Phone className="h-3.5 w-3.5 text-[#f36a4b]" />
+              <span>(61) 99649-0628</span>
             </a>
-            <a 
-              href="https://sgqsistemas.com.br/diagnostic/login.php?MSG=9"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center px-6 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-full transition-all duration-300 font-medium text-sm"
-            >
-              <span>Requisição AIE/MORMO</span>
+            <span className="hidden items-center gap-2 lg:flex">
+              <MapPin className="h-3.5 w-3.5 text-[#f36a4b]" />
+              Granja do Torto, Brasília - DF
+            </span>
+          </div>
+          <div className="flex h-full items-center">
+            <a href={resultUrl} target="_blank" rel="noopener noreferrer" className="flex h-full items-center gap-1.5 bg-brand-blue px-3 font-bold text-white transition-colors hover:bg-blue-500 sm:px-5">
+              Resultados <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a href={requisitionUrl} target="_blank" rel="noopener noreferrer" className="flex h-full items-center gap-1.5 bg-[#ef6547] px-3 font-bold text-white transition-colors hover:bg-[#d95035] sm:px-5">
+              <span className="hidden sm:inline">Requisição</span> AIE/Mormo <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
       </div>
-      
-      {/* Main navigation */}
-      <nav className={`bg-white w-full transition-all duration-300 ${isScrolled ? 'py-2' : 'py-3'} border-b border-gray-100`}>
-        <div className="container mx-auto flex items-center justify-between px-4">
-          {/* Logo */}
-          <Link to="/" className="flex items-center z-20 relative group">
-            <img 
-              src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" 
-              alt="DIAGNOSTIC Logo" 
-              className={`transition-all duration-500 ${isScrolled ? 'h-10' : 'h-14'} transform group-hover:scale-105`}
-            />
+
+      <nav className={`border-b transition-all duration-300 ${isScrolled ? "border-slate-200/80 bg-white/95 shadow-[0_12px_40px_rgba(7,27,43,0.06)] backdrop-blur-xl" : "border-slate-200/70 bg-white"}`}>
+        <div className={`site-container flex items-center justify-between transition-all duration-300 ${isScrolled ? "h-[68px]" : "h-[76px]"}`}>
+          <Link to="/" className="relative z-20 flex items-center" aria-label="Página inicial DIAGNOSTIC">
+            <img src="/lovable-uploads/c9f19c25-abbe-4074-a54d-5594db7911b0.png" alt="DIAGNOSTIC" className={`w-auto object-contain transition-all duration-300 ${isScrolled ? "h-9" : "h-10"}`} />
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
-            {navItems.map((item) => (
-              item.path ? (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  className={`text-base font-medium transition-colors hover:text-brand-blue ${
-                    location.pathname === item.path ? 'text-brand-blue' : 'text-gray-700'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <button
-                  key={item.label}
-                  onClick={item.onClick}
-                  className="text-base font-medium transition-colors hover:text-brand-blue text-gray-700"
-                >
-                  {item.label}
-                </button>
-              )
+          <div className="hidden items-center gap-7 lg:flex">
+            {navItems.map((item) => item.path ? (
+              <Link
+                key={item.label}
+                to={item.path}
+                className={`relative py-2 text-[0.82rem] font-bold transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:bg-[#f05d3d] after:transition-transform ${location.pathname === item.path ? "text-[#0a2132] after:scale-x-100" : "text-slate-700 after:scale-x-0 hover:text-brand-blue hover:after:scale-x-100"}`}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <button key={item.label} onClick={item.onClick} className="relative py-2 text-[0.82rem] font-bold text-slate-700 transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-[#f05d3d] after:transition-transform hover:text-brand-blue hover:after:scale-x-100">
+                {item.label}
+              </button>
             ))}
           </div>
-          
-          <div className="hidden lg:flex items-center space-x-3">
-            <Button 
-              className="bg-gray-400 hover:bg-gray-500 text-white rounded-full px-6 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-              asChild
-            >
-              <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC.">Fale Conosco</a>
-            </Button>
-            <button 
-              className="p-2 text-gray-500 hover:text-brand-blue transition-colors rounded-full hover:bg-gray-100"
-              aria-label="Pesquisar"
-            >
-              <Search size={20} />
-            </button>
+
+          <div className="hidden items-center lg:flex">
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2.5 rounded-full bg-[#0a2132] px-5 py-2.5 text-[0.8rem] font-semibold text-white transition-all hover:bg-brand-blue">
+              <MessageCircle className="h-4 w-4" />
+              Fale conosco
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
           </div>
 
-          {/* Mobile menu button */}
-          <button 
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden z-20 p-2 rounded-full bg-gray-50 text-gray-700 hover:bg-gray-100 transition-colors"
-            aria-expanded={isOpen}
-            aria-label="Menu principal"
-          >
-            {isOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
+          <button onClick={() => setIsOpen((current) => !current)} className="relative z-20 grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-[#0a2132] lg:hidden" aria-expanded={isOpen} aria-label={isOpen ? "Fechar menu" : "Abrir menu"}>
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
         <AnimatePresence>
           {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, x: "100%" }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: "100%" }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="fixed inset-0 bg-white z-10 lg:hidden pt-24"
-            >
-              <div className="flex flex-col h-full py-6 px-4 overflow-y-auto">
-                <div className="space-y-1">
-                  {navItems.map((item) => (
-                    item.path ? (
-                      <Link
-                        key={item.label}
-                        to={item.path}
-                        className="block py-3 px-3 rounded-lg hover:bg-gray-50 text-gray-800 font-medium my-1"
-                        onClick={() => setIsOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <button
-                        key={item.label}
-                        onClick={item.onClick}
-                        className="block w-full text-left py-3 px-3 rounded-lg hover:bg-gray-50 text-gray-800 font-medium my-1"
-                      >
-                        {item.label}
-                      </button>
-                    )
+            <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.2 }} className={`fixed inset-x-0 bottom-0 z-10 overflow-y-auto bg-[#f6f8f9] lg:hidden ${isScrolled ? "top-[104px]" : "top-[112px]"}`}>
+              <div className="site-container flex min-h-full flex-col py-8">
+                <div className="border-t border-slate-200">
+                  {navItems.map((item, index) => item.path ? (
+                    <Link key={item.label} to={item.path} className="flex items-center justify-between border-b border-slate-200 py-5 text-xl font-semibold text-[#0a2132]">
+                      <span className="flex items-center gap-4"><span className="text-xs font-medium text-slate-400">0{index + 1}</span>{item.label}</span>
+                      <ArrowUpRight className="h-5 w-5 text-slate-400" />
+                    </Link>
+                  ) : (
+                    <button key={item.label} onClick={item.onClick} className="flex w-full items-center justify-between border-b border-slate-200 py-5 text-left text-xl font-semibold text-[#0a2132]">
+                      <span className="flex items-center gap-4"><span className="text-xs font-medium text-slate-400">0{index + 1}</span>{item.label}</span>
+                      <ArrowUpRight className="h-5 w-5 text-slate-400" />
+                    </button>
                   ))}
                 </div>
-                
-                <div className="mt-auto space-y-4">
-                  <div className="flex justify-center">
-                    <a 
-                      href="https://portal2.softeasy.com.br:444/?token=134"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center w-full py-3 px-4 bg-green-500 hover:bg-green-600 text-white rounded-lg shadow-md transition-all duration-300"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      Acessar Resultados
-                    </a>
-                  </div>
-                  
-                  <div className="flex justify-center">
-                    <a 
-                      href="https://sgqsistemas.com.br/diagnostic/login.php?MSG=9"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center w-full py-3 px-4 bg-blue-500 hover:bg-blue-600 text-white rounded-lg shadow-md transition-all duration-300"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      Requisição AIE/MORMO
-                    </a>
-                  </div>
-                  
-                  <div className="flex justify-center">
-                    <Button 
-                      className="w-full bg-gray-400 hover:bg-gray-500 rounded-lg shadow-md" 
-                      onClick={() => setIsOpen(false)}
-                      asChild
-                    >
-                      <a href="https://wa.me/5561996490628?text=Olá! Gostaria de mais informações sobre o DIAGNOSTIC.">Fale Conosco</a>
-                    </Button>
-                  </div>
+                <div className="mt-auto pt-8">
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0a2132] px-6 py-4 font-semibold text-white">
+                    <MessageCircle className="h-5 w-5" /> Falar com a equipe
+                  </a>
                 </div>
               </div>
             </motion.div>
