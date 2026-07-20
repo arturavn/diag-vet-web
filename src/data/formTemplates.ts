@@ -28,6 +28,7 @@ export interface PdfTextPlacement {
   page: number;
   x: number;
   y: number;
+  prefix?: string;
   size?: number;
   maxWidth?: number;
   maxLines?: number;
@@ -45,6 +46,15 @@ export interface PdfMarkPlacement {
   size?: number;
 }
 
+export interface PdfErasePlacement {
+  field?: string;
+  page: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export interface FormTemplate {
   id: string;
   title: string;
@@ -57,6 +67,7 @@ export interface FormTemplate {
   fileName: string;
   accent: string;
   sections: FormSection[];
+  erasePlacements?: PdfErasePlacement[];
   textPlacements: PdfTextPlacement[];
   markPlacements: PdfMarkPlacement[];
 }
@@ -94,6 +105,15 @@ const a4Mark = (field: string, optionValue: string, xPx: number, yPx: number): P
   size: 9,
 });
 
+const a4Erase = (field: string, xPx: number, yPx: number, widthPx: number, heightPx: number): PdfErasePlacement => ({
+  field,
+  page: 0,
+  x: xPx * (595.5 / 1158),
+  y: (1638 - (yPx + heightPx)) * (842.25 / 1638),
+  width: widthPx * (595.5 / 1158),
+  height: heightPx * (842.25 / 1638),
+});
+
 const scanMarks = (field: string, entries: Pair[], xPx: number, startYPx: number, stepPx: number): PdfMarkPlacement[] =>
   entries.map(([value], index) => ({
     field,
@@ -105,6 +125,12 @@ const scanMarks = (field: string, entries: Pair[], xPx: number, startYPx: number
   }));
 
 const equineSections = (mormo = false): FormSection[] => [
+  {
+    title: "Identificação do exame",
+    fields: [
+      { id: "numeroSequencialExame", label: "Nº sequencial do exame", type: "text", required: true, fullWidth: true },
+    ],
+  },
   {
     title: "Dados do proprietário",
     fields: [
@@ -132,8 +158,8 @@ const equineSections = (mormo = false): FormSection[] => [
     title: "Médico-veterinário requisitante",
     fields: [
       { id: "veterinario", label: "Nome do médico-veterinário", type: "text", required: true },
+      { id: "crmvUf", label: "CRMV/UF", type: "text", required: true },
       ...(mormo ? [
-        { id: "crmvUf", label: "CRMV/UF", type: "text" as const, required: true },
         { id: "cpfVeterinario", label: "CPF", type: "text" as const },
       ] : []),
       { id: "habilitacao", label: "Nº de habilitação", type: "text", required: true },
@@ -160,13 +186,14 @@ const equineSections = (mormo = false): FormSection[] => [
   {
     title: "Responsabilidade do requisitante",
     fields: [
+      { id: "localColeta", label: "Local da colheita", type: "text", required: true },
       { id: "dataColeta", label: "Data da coleta", type: "date", required: true },
-      { id: "assinaturaRequisitante", label: "Nome para assinatura do requisitante", type: "text", required: true, fullWidth: true, helper: "A assinatura digitada identifica o responsável. Quando exigido pelo órgão competente, imprima e assine/carimbe o documento." },
     ],
   },
 ];
 
 const equineText = (mormo = false): PdfTextPlacement[] => mormo ? [
+  a4("numeroSequencialExame", 925, 140, 180, { size: 8.2 }),
   a4("proprietario", 54, 124, 790), a4("cpf", 54, 172, 510), a4("telefoneProprietario", 54, 219, 510),
   a4("enderecoProprietario", 54, 267, 790), a4("cidadeUfProprietario", 884, 267, 200),
   a4("propriedade", 54, 316, 535), a4("cadastroRural", 618, 316, 245), a4("coordenadas", 889, 316, 205),
@@ -177,11 +204,13 @@ const equineText = (mormo = false): PdfTextPlacement[] => mormo ? [
   a4("propriedade", 54, 678, 560), a4("codigoPropriedade", 650, 678, 430), a4("municipioUf", 54, 728, 560), a4("numeroEquideos", 650, 728, 430),
   a4("pelagem", 64, 782, 270),
   a4("descricaoAnimal", 54, 1238, 1010, { size: 7.2, maxLines: 5, lineHeight: 9.2 }),
-  a4("dataColeta", 188, 1478, 42, { align: "center", datePart: "day" }),
-  a4("dataColeta", 255, 1478, 65, { align: "center", datePart: "month" }),
-  a4("dataColeta", 333, 1478, 70, { align: "center", datePart: "year" }),
-  a4("assinaturaRequisitante", 145, 1570, 420, { align: "center", size: 7 }),
+  a4("localColeta", 108, 1480, 430, { size: 7.7, prefix: "Local da colheita: " }),
+  a4("dataColeta", 108, 1502, 430, { size: 7.7, prefix: "Data da colheita: " }),
+  a4("veterinario", 116, 1524, 420, { align: "center", size: 7.7 }),
+  a4("crmvUf", 116, 1545, 420, { align: "center", size: 7.7, prefix: "CRMV - " }),
+  a4("habilitacao", 116, 1566, 420, { align: "center", size: 7.7, prefix: "Habilitação - " }),
 ] : [
+  a4("numeroSequencialExame", 934, 112, 170, { size: 8.2 }),
   a4("proprietario", 40, 222, 480), a4("enderecoProprietario", 552, 222, 340), a4("telefoneProprietario", 928, 222, 150),
   a4("veterinario", 40, 276, 480), a4("habilitacao", 552, 276, 340), a4("telefoneVeterinario", 928, 276, 150),
   a4("enderecoVeterinario", 40, 331, 1020),
@@ -189,11 +218,16 @@ const equineText = (mormo = false): PdfTextPlacement[] => mormo ? [
   a4("propriedade", 40, 565, 550), a4("numeroEquideos", 635, 565, 440), a4("municipioUf", 40, 619, 550), a4("codigoPropriedade", 635, 619, 440),
   a4("pelagem", 48, 688, 260),
   a4("descricaoAnimal", 40, 1152, 1020, { size: 7.2, maxLines: 6, lineHeight: 9.3 }),
-  a4("dataColeta", 255, 1455, 42, { align: "center", datePart: "day" }),
-  a4("dataColeta", 335, 1455, 70, { align: "center", datePart: "month" }),
-  a4("dataColeta", 430, 1455, 75, { align: "center", datePart: "year" }),
-  a4("assinaturaRequisitante", 177, 1528, 380, { align: "center", size: 7 }),
+  a4("localColeta", 108, 1420, 510, { size: 8.2, prefix: "Local da colheita: " }),
+  a4("dataColeta", 108, 1445, 510, { size: 8.2, prefix: "Data da colheita: " }),
+  a4("veterinario", 135, 1475, 470, { align: "center", size: 8.2 }),
+  a4("crmvUf", 135, 1500, 470, { align: "center", size: 8.2, prefix: "CRMV - " }),
+  a4("habilitacao", 135, 1525, 470, { align: "center", size: 8.2, prefix: "Habilitação - " }),
 ];
+
+const equineErasures = (mormo = false): PdfErasePlacement[] => mormo
+  ? [a4Erase("dataColeta", 115, 1470, 300, 38)]
+  : [a4Erase("dataColeta", 225, 1418, 310, 31)];
 
 const equineMarks = (mormo = false): PdfMarkPlacement[] => mormo ? [
   a4Mark("finalidade", "transito-nacional", 616, 207), a4Mark("finalidade", "transito-internacional", 738, 207),
@@ -362,6 +396,238 @@ const petMarks: PdfMarkPlacement[] = [
   { field: "sexo", option: "f", page: 0, x: 411 * (578.16 / 1125), y: (1603 - 260) * (824.4 / 1603), size: 7 },
 ];
 
+const bruc = (field: string, xPx: number, yPx: number, widthPx: number, extra: Partial<PdfTextPlacement> = {}): PdfTextPlacement => ({
+  field,
+  page: 0,
+  x: xPx * (595.32 / 1075),
+  y: (1521 - yPx) * (841.92 / 1521),
+  size: 7.2,
+  maxWidth: widthPx * (595.32 / 1075),
+  ...extra,
+});
+
+const brucMark = (field: string, optionValue: string, xPx: number, yPx: number): PdfMarkPlacement => ({
+  field,
+  option: optionValue,
+  page: 0,
+  x: xPx * (595.32 / 1075),
+  y: (1521 - (yPx + 4)) * (841.92 / 1521),
+  size: 7.2,
+});
+
+const brucErase = (field: string, xPx: number, yPx: number, widthPx: number, heightPx: number): PdfErasePlacement => ({
+  field,
+  page: 0,
+  x: xPx * (595.32 / 1075),
+  y: (1521 - (yPx + heightPx)) * (841.92 / 1521),
+  width: widthPx * (595.32 / 1075),
+  height: heightPx * (841.92 / 1521),
+});
+
+const bruceloseSections: FormSection[] = [
+  {
+    title: "Identificação do exame",
+    fields: [
+      { id: "numeroSequencialExame", label: "QLD nº / nº sequencial do exame", type: "text", required: true, fullWidth: true },
+    ],
+  },
+  {
+    title: "Dados do requisitante",
+    fields: [
+      { id: "veterinario", label: "Nome completo do médico-veterinário", type: "text", required: true, fullWidth: true },
+      { id: "crmvUf", label: "CRMV/UF", type: "text", required: true },
+      { id: "habilitacao", label: "Documento de habilitação", type: "text", required: true },
+      { id: "enderecoRequisitante", label: "Endereço completo", type: "text", required: true, fullWidth: true },
+      { id: "complementoRequisitante", label: "Complemento", type: "text" },
+      { id: "bairroRequisitante", label: "Bairro", type: "text" },
+      { id: "municipioRequisitante", label: "Município", type: "text", required: true },
+      { id: "ufRequisitante", label: "UF", type: "text", required: true },
+      { id: "cepRequisitante", label: "CEP", type: "text" },
+      { id: "telefoneRequisitante", label: "Telefone/celular", type: "tel", required: true },
+      { id: "rgRequisitante", label: "RG/Órgão/UF", type: "text" },
+      { id: "emailRequisitante", label: "E-mail", type: "email" },
+      { id: "portador", label: "O requisitante é o portador?", type: "radio", required: true, options: [["sim", "Sim"], ["nao", "Não"]].map((item) => option(item as Pair)) },
+    ],
+  },
+  {
+    title: "Dados do portador",
+    description: "Preencha somente quando o portador não for o requisitante.",
+    fields: [
+      { id: "nomePortador", label: "Nome completo", type: "text", fullWidth: true },
+      { id: "enderecoPortador", label: "Endereço completo", type: "text", fullWidth: true },
+      { id: "bairroPortador", label: "Bairro", type: "text" },
+      { id: "municipioPortador", label: "Município", type: "text" },
+      { id: "ufPortador", label: "UF", type: "text" },
+      { id: "cepPortador", label: "CEP", type: "text" },
+      { id: "telefonePortador", label: "Telefone/celular", type: "tel" },
+      { id: "rgPortador", label: "RG/Órgão/UF", type: "text" },
+      { id: "emailPortador", label: "E-mail", type: "email" },
+      { id: "cpfPortador", label: "CPF", type: "text" },
+    ],
+  },
+  {
+    title: "Amostra e teste",
+    fields: [
+      { id: "dataColheita", label: "Data da colheita", type: "date", required: true },
+      { id: "numeroAnimais", label: "Nº de animais coletados", type: "text", required: true },
+      { id: "testes", label: "Teste a realizar", type: "checkboxes", required: true, options: [["2me", "2-Mercaptoetanol (2-ME)"], ["aat", "Antígeno Acidificado Tamponado (AAT)"], ["tal", "Teste do Anel em Leite (TAL)"]].map((item) => option(item as Pair, "Testes")) },
+      { id: "motivos", label: "Motivo do teste", type: "checkboxes", required: true, options: [["transito", "Trânsito"], ["aglomeracao", "Aglomeração"], ["propriedade-livre", "Certificado de Propriedade Livre"], ["propriedade-monitorada", "Certificado de Propriedade Monitorada"], ["outros", "Outros"]].map((item) => option(item as Pair, "Motivos")) },
+      { id: "motivoOutros", label: "Outros motivos - especificar", type: "text", fullWidth: true },
+    ],
+  },
+  {
+    title: "Origem dos animais",
+    fields: [
+      { id: "proprietario", label: "Proprietário", type: "text", required: true },
+      { id: "propriedade", label: "Propriedade", type: "text", required: true },
+      { id: "municipioOrigem", label: "Município", type: "text", required: true },
+      { id: "localizacao", label: "Localização", type: "text" },
+      { id: "especie", label: "Espécie", type: "text", required: true },
+      { id: "raca", label: "Raça", type: "text" },
+      { id: "sexo", label: "Sexo", type: "text" },
+      { id: "idade", label: "Idade", type: "text" },
+    ],
+  },
+  {
+    title: "Histórico sanitário",
+    fields: [
+      { id: "animalVacinado", label: "Animal vacinado", type: "radio", options: [["sim", "Sim"], ["nao", "Não"], ["nao-sabe", "Não sabe"]].map((item) => option(item as Pair)) },
+      { id: "dataVacinacao", label: "Data da vacinação", type: "date" },
+      { id: "abortoPropriedade", label: "Aborto na propriedade", type: "radio", options: [["sim", "Sim"], ["nao", "Não"], ["nao-sabe", "Não sabe"]].map((item) => option(item as Pair)) },
+      { id: "provasSorologicas", label: "Provas sorológicas anteriores", type: "radio", options: [["sim", "Sim"], ["nao", "Não"]].map((item) => option(item as Pair)) },
+      { id: "quandoSorologia", label: "Quando", type: "date" },
+      { id: "quaisSorologia", label: "Quais provas", type: "text" },
+      { id: "resultadoSorologia", label: "Resultado da sorologia", type: "radio", options: [["reagente", "Reagente"], ["nao-reagente", "Não reagente"]].map((item) => option(item as Pair)) },
+      { id: "historico", label: "Histórico", type: "textarea", fullWidth: true },
+      { id: "descricaoAnimais", label: "Descrição dos animais", type: "textarea", fullWidth: true },
+    ],
+  },
+  {
+    title: "Responsabilidade e assinatura",
+    description: "Nome, CRMV e habilitação serão organizados em três linhas na área de assinatura.",
+    fields: [
+      { id: "localAssinatura", label: "Local", type: "text", required: true },
+      { id: "dataAssinatura", label: "Data", type: "date", required: true },
+    ],
+  },
+];
+
+const bruceloseText: PdfTextPlacement[] = [
+  bruc("numeroSequencialExame", 934, 211, 64, { align: "center", size: 7 }),
+  bruc("veterinario", 242, 355, 748), bruc("crmvUf", 158, 382, 335), bruc("habilitacao", 826, 382, 164),
+  bruc("enderecoRequisitante", 238, 409, 752), bruc("complementoRequisitante", 220, 435, 360), bruc("bairroRequisitante", 675, 435, 315),
+  bruc("municipioRequisitante", 195, 462, 370), bruc("ufRequisitante", 660, 462, 62), bruc("cepRequisitante", 842, 462, 148),
+  bruc("telefoneRequisitante", 260, 488, 305), bruc("rgRequisitante", 765, 488, 225), bruc("emailRequisitante", 158, 515, 407),
+  bruc("nomePortador", 195, 555, 795), bruc("enderecoPortador", 230, 582, 350), bruc("bairroPortador", 662, 582, 328),
+  bruc("municipioPortador", 175, 608, 390), bruc("ufPortador", 650, 608, 65), bruc("cepPortador", 825, 608, 165),
+  bruc("telefonePortador", 205, 635, 360), bruc("rgPortador", 710, 635, 280), bruc("emailPortador", 142, 660, 425), bruc("cpfPortador", 650, 660, 340),
+  bruc("dataColheita", 262, 701, 90), bruc("numeroAnimais", 874, 701, 116), bruc("motivoOutros", 250, 807, 740),
+  bruc("proprietario", 210, 854, 370), bruc("propriedade", 746, 854, 244), bruc("municipioOrigem", 195, 881, 370), bruc("localizacao", 735, 881, 255),
+  bruc("especie", 170, 909, 155), bruc("raca", 405, 909, 175), bruc("sexo", 700, 909, 125), bruc("idade", 932, 909, 58),
+  bruc("dataVacinacao", 723, 935, 72),
+  bruc("quandoSorologia", 495, 982, 58), bruc("quaisSorologia", 630, 982, 360),
+  bruc("historico", 78, 1060, 910, { maxLines: 4, lineHeight: 9.5 }),
+  bruc("descricaoAnimais", 78, 1143, 910, { maxLines: 5, lineHeight: 9.5 }),
+  bruc("localAssinatura", 112, 1271, 270), bruc("dataAssinatura", 403, 1271, 18, { align: "center", datePart: "day" }), bruc("dataAssinatura", 440, 1271, 18, { align: "center", datePart: "month" }), bruc("dataAssinatura", 478, 1271, 38, { align: "center", datePart: "year" }),
+  bruc("veterinario", 610, 1262, 360, { align: "center", size: 7.8 }),
+  bruc("crmvUf", 610, 1287, 360, { align: "center", size: 7.8, prefix: "CRMV - " }),
+  bruc("habilitacao", 610, 1312, 360, { align: "center", size: 7.8, prefix: "Habilitação - " }),
+];
+
+const bruceloseMarks: PdfMarkPlacement[] = [
+  brucMark("portador", "sim", 714, 514), brucMark("portador", "nao", 786, 514),
+  brucMark("testes", "2me", 137, 742), brucMark("testes", "aat", 369, 742), brucMark("testes", "tal", 710, 742),
+  brucMark("motivos", "transito", 92, 782), brucMark("motivos", "aglomeracao", 198, 782), brucMark("motivos", "propriedade-livre", 342, 782), brucMark("motivos", "propriedade-monitorada", 674, 782), brucMark("motivos", "outros", 92, 807),
+  brucMark("animalVacinado", "sim", 260, 934), brucMark("animalVacinado", "nao", 340, 934), brucMark("animalVacinado", "nao-sabe", 431, 934),
+  brucMark("abortoPropriedade", "sim", 319, 959), brucMark("abortoPropriedade", "nao", 394, 959), brucMark("abortoPropriedade", "nao-sabe", 475, 959),
+  brucMark("provasSorologicas", "sim", 292, 983), brucMark("provasSorologicas", "nao", 368, 983),
+  brucMark("resultadoSorologia", "reagente", 340, 1008), brucMark("resultadoSorologia", "nao-reagente", 476, 1008),
+];
+
+const bruceloseErasures: PdfErasePlacement[] = [
+  brucErase("dataColheita", 258, 690, 96, 17),
+  brucErase("dataVacinacao", 718, 926, 79, 16),
+  brucErase("quandoSorologia", 490, 973, 65, 16),
+];
+
+const adapec = (field: string, page: number, xPx: number, yPx: number, widthPx: number, extra: Partial<PdfTextPlacement> = {}): PdfTextPlacement => ({
+  field,
+  page,
+  x: xPx * (594.96 / 1075),
+  y: (1522 - yPx) * (842.52 / 1522),
+  size: 8.2,
+  maxWidth: widthPx * (594.96 / 1075),
+  ...extra,
+});
+
+const adapecMark = (field: string, optionValue: string, xPx: number, yPx: number): PdfMarkPlacement => ({
+  field,
+  option: optionValue,
+  page: 0,
+  x: xPx * (594.96 / 1075),
+  y: (1522 - yPx) * (842.52 / 1522),
+  size: 8,
+});
+
+const adapecSections: FormSection[] = [
+  {
+    title: "Identificação do proprietário",
+    fields: [
+      { id: "proprietario", label: "Nome", type: "text", required: true },
+      { id: "cpfProprietario", label: "CPF", type: "text", required: true },
+      { id: "enderecoResidencia", label: "Endereço de residência", type: "text", required: true, fullWidth: true },
+    ],
+  },
+  {
+    title: "Propriedade e animais",
+    fields: [
+      { id: "propriedade", label: "Nome da propriedade", type: "text", required: true },
+      { id: "municipioTo", label: "Município - TO", type: "text", required: true },
+      { id: "resenhasAie", label: "Resenhas de AIE", type: "textarea", fullWidth: true },
+      { id: "resenhasMormo", label: "Resenhas de Mormo", type: "textarea", fullWidth: true },
+      { id: "examesAutorizados", label: "Exames autorizados", type: "checkboxes", required: true, options: [["aie", "AIE"], ["mormo", "Mormo"]].map((item) => option(item as Pair, "Diagnóstico")) },
+    ],
+  },
+  {
+    title: "Declaração e responsáveis",
+    fields: [
+      { id: "localData", label: "Local e data", type: "text", required: true, fullWidth: true, placeholder: "Cidade/UF, dd/mm/aaaa" },
+      { id: "assinaturaProprietario", label: "Nome do proprietário para assinatura", type: "text", required: true, fullWidth: true },
+      { id: "veterinario", label: "Nome do médico-veterinário responsável", type: "text", required: true, fullWidth: true },
+      { id: "crmvUf", label: "CRMV/UF", type: "text", required: true },
+      { id: "habilitacao", label: "Nº de habilitação", type: "text", required: true },
+    ],
+  },
+  {
+    title: "Testemunhas",
+    fields: [
+      { id: "testemunha1Nome", label: "1ª testemunha - nome", type: "text" },
+      { id: "testemunha1Cpf", label: "1ª testemunha - CPF", type: "text" },
+      { id: "testemunha1Assinatura", label: "1ª testemunha - nome para assinatura", type: "text", fullWidth: true },
+      { id: "testemunha2Nome", label: "2ª testemunha - nome", type: "text" },
+      { id: "testemunha2Cpf", label: "2ª testemunha - CPF", type: "text" },
+      { id: "testemunha2Assinatura", label: "2ª testemunha - nome para assinatura", type: "text", fullWidth: true },
+    ],
+  },
+];
+
+const adapecText: PdfTextPlacement[] = [
+  adapec("proprietario", 0, 155, 326, 245, { align: "center" }), adapec("cpfProprietario", 0, 430, 326, 245, { align: "center" }), adapec("enderecoResidencia", 0, 700, 326, 250, { align: "center", size: 7.4 }),
+  adapec("propriedade", 0, 160, 430, 520, { align: "center" }), adapec("municipioTo", 0, 706, 430, 245, { align: "center" }),
+  adapec("resenhasAie", 0, 342, 486, 610, { maxLines: 2, lineHeight: 14 }), adapec("resenhasMormo", 0, 354, 545, 598, { maxLines: 2, lineHeight: 14 }),
+  adapec("localData", 0, 280, 1122, 670),
+  adapec("assinaturaProprietario", 0, 346, 1196, 430, { align: "center" }),
+  adapec("veterinario", 0, 350, 1240, 430, { align: "center", size: 7.8 }),
+  adapec("crmvUf", 0, 350, 1260, 430, { align: "center", size: 7.8, prefix: "CRMV - " }),
+  adapec("habilitacao", 0, 350, 1280, 430, { align: "center", size: 7.8, prefix: "Habilitação - " }),
+  adapec("testemunha1Nome", 0, 376, 1391, 300), adapec("testemunha1Cpf", 0, 740, 1391, 210), adapec("testemunha1Assinatura", 0, 270, 1423, 220, { align: "center" }),
+  adapec("testemunha2Nome", 1, 377, 201, 300), adapec("testemunha2Cpf", 1, 740, 201, 210), adapec("testemunha2Assinatura", 1, 268, 230, 220, { align: "center" }),
+];
+
+const adapecMarks: PdfMarkPlacement[] = [
+  adapecMark("examesAutorizados", "aie", 496, 739), adapecMark("examesAutorizados", "mormo", 574, 739),
+];
+
 export const formTemplates: FormTemplate[] = [
   {
     id: "aie-idga",
@@ -375,6 +641,7 @@ export const formTemplates: FormTemplate[] = [
     fileName: "requisicao-aie-idga-preenchida.pdf",
     accent: "blue",
     sections: equineSections(false),
+    erasePlacements: equineErasures(false),
     textPlacements: equineText(false),
     markPlacements: equineMarks(false),
   },
@@ -390,6 +657,7 @@ export const formTemplates: FormTemplate[] = [
     fileName: "requisicao-aie-elisa-preenchida.pdf",
     accent: "blue",
     sections: equineSections(false),
+    erasePlacements: equineErasures(false),
     textPlacements: equineText(false),
     markPlacements: equineMarks(false),
   },
@@ -405,6 +673,7 @@ export const formTemplates: FormTemplate[] = [
     fileName: "requisicao-mormo-elisa-preenchida.pdf",
     accent: "blue",
     sections: equineSections(true),
+    erasePlacements: equineErasures(true),
     textPlacements: equineText(true),
     markPlacements: equineMarks(true),
   },
@@ -437,6 +706,37 @@ export const formTemplates: FormTemplate[] = [
     sections: requisitionSections(true),
     textPlacements: petText,
     markPlacements: petMarks,
+  },
+  {
+    id: "requisicao-brucelose",
+    title: "Formulário de Encaminhamento de Amostras para Diagnóstico de Brucelose",
+    shortTitle: "Requisição Brucelose",
+    description: "Preencha os dados do requisitante, da amostra e dos animais para gerar a requisição oficial de Brucelose.",
+    audience: "Animais de produção",
+    pages: 1,
+    pdfPath: "/formularios/requisicao-brucelose.pdf",
+    previewPath: "/formularios/previews/requisicao-brucelose.png",
+    fileName: "requisicao-brucelose-preenchida.pdf",
+    accent: "coral",
+    sections: bruceloseSections,
+    erasePlacements: bruceloseErasures,
+    textPlacements: bruceloseText,
+    markPlacements: bruceloseMarks,
+  },
+  {
+    id: "termo-adapec",
+    title: "Termo de Autorização e Compromisso para Exame de AIE e Mormo",
+    shortTitle: "Termo ADAPEC",
+    description: "Preencha o termo oficial da ADAPEC para autorização dos exames de AIE e Mormo.",
+    audience: "Equinos",
+    pages: 2,
+    pdfPath: "/formularios/termo-adapec.pdf",
+    previewPath: "/formularios/previews/termo-adapec.png",
+    fileName: "termo-adapec-preenchido.pdf",
+    accent: "blue",
+    sections: adapecSections,
+    textPlacements: adapecText,
+    markPlacements: adapecMarks,
   },
 ];
 
